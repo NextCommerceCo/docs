@@ -1,0 +1,38 @@
+---
+title: All-new dashboard design and Klaviyo subscription renewal reminders
+publishedAt: "2026-12-02"
+tags:
+  - Campaigns
+  - Dashboard
+  - Admin API
+  - Payments
+summary: "Introducing an all-new store dashboard design, with a cleaner, more modern interface on every page. Also new, an Upcoming Subscription Renewal event in the Klaviyo app…"
+---
+
+## New Features
+
+- Introducing an all-new store dashboard design, with a cleaner, more modern interface on every page, from orders and products to apps.
+- Introducing an Upcoming Subscription Renewal event in the Klaviyo app, to trigger Klaviyo flows that remind customers before their subscription renews.
+
+## Improvements
+
+- Campaigns that sell in several currencies can now give shoppers a currency switcher with the [Campaigns Cart SDK](https://developers.nextcommerce.com/docs/campaigns), no custom reload script needed.
+- Cart summaries on campaigns can now show a total before shipping, replacing the custom scripts some checkouts needed for it.
+- Checkout and upsell events in the campaign data layer now include additional shopper details to help ad platforms match conversions.
+- Orders on the [Admin API](https://developers.nextcommerce.com/docs/admin-api) orders list now include their reporting currency totals, to make matching NEXT reports easier.
+- Orders and disputes lists on the Admin API load faster, and creating a campaign package no longer waits on product images.
+- Order update webhooks are no longer sent for order timeline events or timestamp-only changes, to cut down webhook noise.
+- Custom payout schedules on NEXT Payments now show a readable summary instead of a cron expression.
+
+## Bug Fixes
+
+- Fixed an issue where campaigns with automatic currency showed visitors the default currency instead of their local one.
+- Fixed an issue where Meta received an extra Purchase for every accepted upsell, inflating purchase counts.
+- Fixed an issue where `dl_begin_checkout` fired before the cart was priced and reported list prices instead of the cart total.
+- Fixed an issue where `data-next-tracking-tag` meta tags were ignored on campaign pages, so their values never reached the order.
+- Fixed an issue where changes to a manually added Stripe gateway, such as enabling Google Pay, were not saved.
+- Fixed an issue where some [Shop Sync](https://docs.nextcommerce.com/docs/apps/shop-sync) products imported from Shopify with no price, SKU or stock.
+- Fixed an issue where slow product updates from Shop Sync timed out and left variants, collections and images unsynced.
+- Fixed an issue where updating a product variant with a "Set" attribute failed on the Admin API.
+- Fixed an issue where product structured data broke on a line break or quote in the product text, costing products their rich search results.
+- Fixed an issue where private category pages returned an error instead of a page not found.
