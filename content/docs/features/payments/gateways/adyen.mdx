@@ -10,18 +10,41 @@ If you are looking for the payment account built into Next Commerce, see [NEXT P
 
 </Callout>
 
+## Before You Start
+
+Sign in to your live Adyen Customer Area at [ca-live.adyen.com](https://ca-live.adyen.com). Credentials from an Adyen test account will not work on a live store.
+
+Your Adyen user needs a role that can view and manage API credentials. You can use an existing credential of type **Web Service** or create a new one under **Developers > API credentials > Create credential**.
+
 ## Setup
 
 * From **Settings > Payments**, choose **Add Gateway**
 * Select **Adyen**
-* Enter your credentials
+* Enter your credentials, using the table below
 
-| Field | Description |
-| --- | --- |
-| Username | Your Adyen API user name |
-| Password | The password for that API user |
-| Merchant Account | The Adyen merchant account to process against |
-| Subdomain | Your Adyen live endpoint prefix |
+| Field | Description | Where to find it in Adyen |
+| --- | --- | --- |
+| Username | The API credential username | **Developers > API credentials**, in the **Username** column. It looks like `ws_123456@Company.YourCompany` |
+| Password | The password for that API credential | Open the credential, then **Server settings > Authentication > Basic auth**. Adyen can't show an existing password again, so use the one saved when it was generated, or generate a new one (see below) |
+| Merchant Account | The Adyen merchant account that transactions are processed under | The account name in the account switcher at the top left of the Customer Area, marked **MerchantAccount** |
+
+Leave **Add to Default Gateway Group** checked if this gateway should join your default gateway group, then choose **Create Gateway**.
+
+<Callout type="warn">
+
+Use the **Basic auth** password, not the **API key**. Both sit on the same credential page.
+
+Adyen shows a password only once, when you choose **Generate password** and then **Save changes**. Generating a new password stops the old one working straight away. If you don't have the current password and the credential is already used by another system, create a new Web Service credential for NEXT instead of generating a new password on the existing one.
+
+</Callout>
+
+<Callout type="info">
+
+The credential's **Accounts** list must include the merchant account you enter above. If the credential has an **Allowed IP range** set, contact support for the addresses to allow.
+
+</Callout>
+
+Your Adyen live URL prefix is under **Developers > API URLs**. The gateway form does not ask for it, but support may ask for it while connecting your account.
 
 ## Payment Methods
 
