@@ -20,19 +20,19 @@ Your Adyen user needs a role that can view and manage API credentials. You can u
 
 * From **Settings > Payments**, choose **Add Gateway**
 * Select **Adyen**
-* Enter your credentials
-* Leave **Add to Default Gateway Group** checked if this gateway should join your default gateway group
-* Choose **Create Gateway**
+* Enter your credentials, using the table below
 
 | Field | Description | Where to find it in Adyen |
 | --- | --- | --- |
 | Username | The API credential username | **Developers > API credentials**, in the **Username** column. It looks like `ws_123456@Company.YourCompany` |
-| Password | The password for that API credential | Open the credential, then **Server settings > Authentication > Basic auth > Password** |
+| Password | The password for that API credential | Open the credential, then **Server settings > Authentication > Basic auth**. Adyen can't show an existing password again, so use the one saved when it was generated, or generate a new one (see below) |
 | Merchant Account | The Adyen merchant account that transactions are processed under | The account name in the account switcher at the top left of the Customer Area, marked **MerchantAccount** |
+
+Leave **Add to Default Gateway Group** checked if this gateway should join your default gateway group, then choose **Create Gateway**.
 
 <Callout type="warn">
 
-Use the **Basic auth** password, not the **API key**. Both sit on the same credential page and the API key tab opens first.
+Use the **Basic auth** password, not the **API key**. Both sit on the same credential page.
 
 Adyen shows a password only once, when you choose **Generate password** and then **Save changes**. Generating a new password stops the old one working straight away. If you don't have the current password and the credential is already used by another system, create a new Web Service credential for NEXT instead of generating a new password on the existing one.
 
