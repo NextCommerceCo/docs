@@ -1,0 +1,81 @@
+---
+title: "AppLovin AXON"
+description: "Send AppLovin AXON pixel events and server-side purchase conversions from your NEXT store"
+---
+AppLovin AXON is AppLovin's advertising platform. The **AppLovin AXON** app loads the AXON pixel on your storefront and sends page view, product, cart, checkout and purchase events to your AppLovin account. It can also send each order to AppLovin's Conversion API from our server, so purchases the pixel misses are still counted. The app sends these events through [Storefront Event Tracking](https://developers.nextcommerce.com/docs/storefront/event-tracking), so you don't need to edit your theme.
+
+<Callout type="info">
+
+**AppLovin AXON** is an installable App. Enable it from the **Apps** menu on your store.
+
+</Callout>
+
+## Set Up AppLovin AXON
+
+You need the **Event Key** from AppLovin Ads Manager:
+
+1. Sign in to [AppLovin Ads Manager](https://ads.applovin.com).
+2. Go to **Account > API keys**.
+3. Copy the **Event Key**.
+
+In your store, navigate to **Apps**, install **AppLovin AXON**, and open it. In the **Pixel** card:
+
+* **Enable AppLovin AXON**: turn on to load the pixel. Nothing loads until an Event Key is also saved.
+* **AXON Event Key** (required): the Event Key from Ads Manager. Use a separate Event Key for each store.
+* **Product category** (optional): type a word, such as `skin care`, and pick the category that best fits what you sell. AppLovin uses it to match your ads to shoppers. Clear the box to send none.
+* **Send customer email and phone on purchase**: adds the customer's email and phone to purchase events for matching. Off by default. Turn it on only if your privacy and consent policy covers sharing them with AppLovin.
+* **Skip test orders**: don't send purchase events for [Test Orders](/docs/manage/orders/test-orders). On by default.
+
+Select **Save**.
+
+<Callout type="warn">
+
+The app loads the AXON pixel for you. If your theme or Google Tag Manager also loads AppLovin's pixel, remove it, or events will be counted twice.
+
+</Callout>
+
+## Use Product Images in JPG or PNG
+
+AppLovin only accepts product images in `.jpg`, `.jpeg` or `.png` format. Events for a product whose image is in another format, such as `.webp`, are sent without an image, and AppLovin's Pixel Helper shows a warning for them.
+
+To send product images to AppLovin:
+
+1. Navigate to **Products** and open the product.
+2. Under **Images**, upload the product's images as JPG or PNG files.
+3. If a [Product Variant](/docs/build-a-store/catalogue/product-variants) has its own image, upload that as JPG or PNG too. A variant image in another format is replaced by the product's image.
+
+## Send Server Events
+
+Server events send each order to AppLovin's Conversion API about 10 minutes after it is placed. They count purchases the pixel can miss, such as when an ad blocker stops the pixel or the customer closes the page early, and they include post-purchase upsells and [Campaigns](/docs/apps/campaigns-app) orders. AppLovin counts each order once when both the pixel and the server send it.
+
+1. Ask your AppLovin representative or AppLovin Support for a **Conversion API key**.
+2. Open the **AppLovin AXON** app in your store.
+3. In the **Server events** card, paste the key into **Conversion API key**.
+4. To leave out subscription renewal orders, turn on **Don't send subscription renewal orders**.
+5. Select **Save**.
+
+To stop sending server events, turn on **Remove the saved key and stop sending** and select **Save**.
+
+### View the Logs
+
+Select **Logs** under **AppLovin AXON** in the dashboard menu, or **View logs** on the app's settings page. The Logs page lists each order from the last 30 days, newest first, with its result:
+
+* **Sent**: AppLovin received the order.
+* **Skipped**: the order was not sent, with the reason, for example a test order.
+* **Failed**: AppLovin refused the order, with its response.
+
+Search by order number, or filter by result. Select an order number to open the order.
+
+## Verify AppLovin AXON Tracking
+
+1. Open your storefront in Chrome with AppLovin's Pixel Helper extension installed.
+2. View a product, add it to the cart, and complete a test order.
+3. Confirm that the extension shows `page_view`, `view_item`, `add_to_cart`, `begin_checkout` and `purchase`.
+
+<Callout type="info">
+
+Turn off **Skip test orders** while you test, or the test order's `purchase` event won't be sent. Turn it back on when you're done.
+
+</Callout>
+
+If server events are on, the test order appears on the **Logs** page about 10 minutes later.
