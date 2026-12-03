@@ -17,6 +17,7 @@ Configure campaign pricing and discount codes inside the campaign, on its **Offe
 | What the funnel sells | The products selected in its offers |
 | Full price | The product's campaign price (store price by default) |
 | Buy more, save more on checkout | An **Offer** for each quantity tier |
+| Free shipping above an order value | An **Offer** with an order value condition |
 | Upsell, downsell, exit pop, or promo code | A **Code** |
 | Compare-at / strike-through pricing | The price before and after the offer, returned by the Campaigns API |
 
@@ -48,8 +49,11 @@ Set the condition the order must meet for the discount to apply.
   * **Any criteria, can always apply.**
   * **Product quantity greater than or equal to.** - enter the **Quantity**.
   * **Product quantity equal to.** - enter the **Quantity**.
+  * **Order after discount value greater than or equal to.** - enter the **Minimum Value**. Covers the whole order, so **Quantity** and **Products** are hidden.
 * **Products** - search the store by product name and select the products or variants the offer applies to. They appear under **Selected Products**. The order must include any of the selected products.
 * **All Products** - shown once the campaign has products. Select to apply the offer to every current and future product in the campaign.
+* **Minimum Value** - the product total after every product, order, and coupon discount, before shipping.
+* **Recalculate for All Currencies** - shown on an existing offer. Converts the edited **Minimum Value** into the other campaign currencies, replacing their current minimums.
 
 Select only the products the discount is meant for. Avoid **All Products** unless the discount should also apply to add-ons and cross-sells.
 
@@ -63,6 +67,8 @@ Set the discount applied when the condition is met.
   * Apply a percentage off the entire order.
 * **Discount Amount** - the percentage to take off.
 * **Item Price Rounding** - round each discounted item price to `.00`, `.95`, `.97`, or `.99`. Rounding never raises a price above the price before the discount. Shipping discounts have **Shipping Price Rounding** instead.
+
+An order value condition can't take a percentage off products. Take it off the entire order or shipping instead.
 
 ### Preview and Save
 
@@ -95,9 +101,9 @@ Offer changes apply to the live funnel immediately. Retest the affected carts af
 ## How Offers Combine
 
 * Offers discount the first payment only. Subscription renewals are charged at the renewal price.
-* **One automatic offer per discount type.** When more than one **Offer** of the same discount type matches the order, only one applies: the one with the larger minimum quantity. Among offers with the same minimum, an exact-quantity condition (**Product quantity equal to.**) beats a minimum one, then the larger discount wins, then the oldest offer.
+* **One automatic offer per discount type.** The winner has the largest quantity, then an exact quantity, then the largest **Minimum Value**, then the largest discount.
 * **Codes stack.** A code applies on top of the price left by the offers before it. A 10% code on a product already 50% off charges 45% of the original price.
-* Product discounts apply first, then shipping, then whole-order discounts.
+* Product discounts apply first, then whole-order discounts, then shipping. A free shipping offer with an order value condition checks the order after every product, order, and coupon discount, and the coupons still apply.
 * Automatic offers don't apply on post-purchase upsell pages. Use a **Code** for upsell, downsell, and exit-pop discounts.
 
 ## Common Patterns
@@ -109,3 +115,4 @@ Offer changes apply to the live funnel immediately. Retest the affected carts af
 | Upsell or downsell | Code | Any criteria; select the upsell product | `Charging Pad - 50%` |
 | Exit pop | Code | Select the products shown in the exit pop | `Exit Pop - 10%` |
 | Free shipping | Offer or Code | Shipping discount at 100% with the intended condition | `Free Shipping` |
+| Free shipping above an order value | Offer | Order after discount value greater than or equal to the threshold; shipping discount at 100% | `Free Shipping - Over $50` |
