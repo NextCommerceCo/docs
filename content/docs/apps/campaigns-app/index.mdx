@@ -35,6 +35,12 @@ A campaign can take orders after two steps:
 
 Then allow the funnel's domains under Campaigns App **Settings**, and give your developer the campaign's API key from **Developer**.
 
+<Callout type="info" title="Manage campaigns over the Admin API">
+
+Campaigns, products (packages), shipping methods, and offers can also be created, cloned, and updated programmatically through the [Campaigns Admin API](https://developers.nextcommerce.com/docs/campaigns/admin-api). Allowed domains are still configured in Campaigns App **Settings**.
+
+</Callout>
+
 ## Configure Campaigns App
 
 Open **Sales Channels > Campaigns** from the dashboard sidebar.
@@ -84,7 +90,7 @@ If the table is empty, create a shipping method and price in your store's [Fulfi
 
 * **Payment Gateway Group** - the store's default [gateway group](/docs/features/payments#gateway-groups) is preselected. Choose another group to route this campaign's payments differently.
 * **Payment Methods** - the payment methods accepted on the campaign checkout.
-* **Express Payment Methods** - the express buttons (PayPal, Apple Pay, Google Pay) shown above the checkout form.
+* **Express Payment Methods** - the express buttons (PayPal, Apple Pay, Google Pay, Shop Pay) shown above the checkout form.
 
 Select **Create Campaign**, then open the campaign's **Offers** tab and select **Add Offer**.
 
@@ -110,10 +116,9 @@ Use **More Actions** to **Clone** or **Delete** the campaign.
 
 Use the campaign's **Developer** workspace for:
 
-* installation details
-* Campaigns API context
-* session tracking setup
-* campaign request logs
+* the campaign **API key**
+* **Session Tracking** setup (only needed if you are not using the Campaign Cart SDK)
+* campaign **Logs** (recent Campaigns API requests and responses)
 
 ### Campaigns App Logs
 
