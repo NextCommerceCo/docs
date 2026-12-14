@@ -2,7 +2,7 @@
 title: "Campaign Analytics"
 description: "Track the traffic and performance of your campaigns in detail"
 ---
-To set up Campaign Analytics on a custom funnel, open the campaign, select **Developer**, and find the **Session Tracking** section.
+To set up Campaign Analytics on a custom funnel, open the campaign, select **Developer**, and find the **Session Tracking** section. Analytics records traffic from domains marked **Production** in Campaigns App **Settings** and excludes test orders.
 
 <Callout type="info">
 
@@ -19,14 +19,12 @@ Campaign Analytics tracks the following top key metrics, filterable by date rang
 * **Active Visitors** - current active users on-page
 * **New Sessions** - total number of unique user sessions on the campaign during the date range
 * **Unique Visitors** - number of unique visits to a page during the date range
-* **Carts Created** - the number of carts created by user activity on your page via the [Campaigns API](https://developers.nextcommerce.com/docs/admin-api/guides/external-checkout#create-cart). In the context of custom funnels, a Cart is a collection of the unique customer's name, email address, and the contents of their shopping session  - products, quantity, price.
-* **Sales** - total amount of sales generated, including post-checkout upsell revenue
-* **Conversion Rate** - the number of sales divided by new sessions
-* **AOV** - the average order value, derived by dividing the sales total amount by the number of sales
+* **Carts Created** - the number of carts created by user activity on your page via the [Campaigns API](https://developers.nextcommerce.com/docs/campaigns/api). In the context of custom funnels, a Cart is a collection of the unique customer's name, email address, and the contents of their shopping session - products, quantity, price.
+* **Sales** - total revenue generated, including post-checkout upsell revenue
+* **Conversion Rate** - orders divided by new sessions
+* **AOV** - average order value, derived by dividing total sales by the number of orders
 
-## Interactive KPI Charts
-
-Some campaign analytics charts include a metric switcher so you can toggle the same trend view between different KPIs, such as sales, conversion rate, and AOV. This makes it easier to inspect the same funnel over time from multiple angles without leaving the page.
+Use the metric switcher on trend charts to toggle between KPIs such as sales, conversion rate, and AOV without leaving the page.
 
 ## Events by Page
 
@@ -58,7 +56,7 @@ The Campaigns Cart SDK's RudderStack integration follows RudderStack's ecommerce
 
 ## Debug Analytics Delivery
 
-Open the in-page analytics debug panel on the campaign page to review the event timeline and delivery status for each configured provider. The panel distinguishes failed sends from successful delivery.
+Append `?debugger=true` to a campaign page URL to open the in-page analytics debug panel and review the event timeline and delivery status for each configured provider. The panel distinguishes failed sends from successful delivery.
 
 The Campaigns Cart SDK also reports setup warnings when:
 
