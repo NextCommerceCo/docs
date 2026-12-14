@@ -2,6 +2,9 @@
 /docs/apps/midigator /docs/apps/chargeback360 301
 /docs/apps/midigator/ /docs/apps/chargeback360 301
 /apps/midigator /docs/apps/chargeback360 301
+/docs/apps/applovin-axon /docs/apps/applovin 301
+/docs/apps/applovin-axon/ /docs/apps/applovin 301
+/apps/applovin-axon /docs/apps/applovin 301
 
 /about-next /docs/about-next 301
 /analytics/* /docs/analytics/:splat 301
