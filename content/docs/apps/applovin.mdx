@@ -2,7 +2,7 @@
 title: "AppLovin"
 description: "Send AppLovin pixel events and server-side purchase conversions from your NEXT store"
 ---
-The **AppLovin** app loads AppLovin's pixel on your storefront and sends page view, product, cart, checkout and purchase events to your AppLovin account. It also sends each order to AppLovin from our server, so purchases the pixel misses are still counted. The app sends these events through [Storefront Event Tracking](https://developers.nextcommerce.com/docs/storefront/event-tracking), so you don't need to edit your theme.
+The **AppLovin** app loads AppLovin's pixel on your storefront and sends page view, product, cart, checkout and purchase events to your AppLovin account. When server events are connected, it also sends each order to AppLovin from our server, so purchases the pixel misses are still counted. The app sends these events through [Storefront Event Tracking](https://developers.nextcommerce.com/docs/storefront/event-tracking), so you don't need to edit your theme.
 
 <Callout type="info">
 
@@ -48,7 +48,9 @@ To send product images to AppLovin:
 
 Server events send each order to AppLovin about 10 minutes after it is placed. They count purchases the pixel can miss, such as when an ad blocker stops the pixel or the customer closes the page early, and they include post-purchase upsells and [Campaigns](/docs/apps/campaigns-app) orders. AppLovin counts each order once when both the pixel and the server send it.
 
-The **Server events** card on the app's settings page shows **Connected** when orders are being sent. To connect your store, contact NEXT support.
+The **Server events** card on the app's settings page shows **Connected** when orders are being sent. To connect your store, or to stop server events, contact NEXT support.
+
+To leave out subscription renewal orders, turn on **Don't send subscription renewal orders** and select **Save**.
 
 If AppLovin gave your account its own **Conversion API key**, you can use it instead:
 
@@ -57,8 +59,6 @@ If AppLovin gave your account its own **Conversion API key**, you can use it ins
 3. Select **Save**.
 
 To stop using your key, turn on **Remove the saved key** and select **Save**.
-
-To leave out subscription renewal orders, turn on **Don't send subscription renewal orders** and select **Save**.
 
 <Callout type="info">
 
