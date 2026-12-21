@@ -1,8 +1,8 @@
 ---
 title: "Test Orders"
-description: "Create Test Orders with Test Order Cards"
+description: "Test checkout and subscriptions without charging a customer, then remove test data from your store."
 ---
-Creating test orders is a very common exercise when testing new order confirmation designs, APIs, integrations, and other cases where you need to test your implementations.
+Use a test card to check your checkout, order confirmation and integrations without charging a customer.
 
 <Callout type="info">
 
@@ -19,21 +19,20 @@ To create a Test Order, use the following bankcard credentials to complete a che
 | **6011 1111 1111 1117**  | Standard Payment Flow   |
 | **6011 0009 9013 9424** | 3DS Payment Flow        |
 
-### Deleting Test Orders
+## Test Subscriptions
 
-You can periodically delete all of the test orders from your store. From the [Orders List](/docs/manage/orders#orders-list-view) view select:
+If your test order includes a recurring product, open [Subscriptions](/docs/manage/subscriptions-guide#subscriptions-list-view) and filter by **Order Number**. Open the subscription, check for the **Test** badge and verify the products, recurring price and billing interval.
 
-*  **Actions > Delete Test Orders**
+**Test subscriptions do not renew automatically**, even when their status is **Active**. The next renewal date shows the schedule, but reaching that date won't create another test order.
 
-Test Subscriptions can be deleted from the [Subscriptions List](/docs/manage/subscriptions-guide#subscriptions-list-view) view by selecting:
+To check a renewal separately, see [Testing Subscriptions and Renewals](https://developers.nextcommerce.com/docs/testing#testing-subscriptions-and-renewals).
 
-* **Actions > Delete Test Subscriptions**
+## Deleting Test Orders
 
-<Callout type="info">
+Both actions apply to the entire store, regardless of filters or selected rows. Confirm that your team has finished using the test data before you delete it.
 
-Test Subscriptions will continue to automatically recur while in Active status, resulting in the creation of Test Orders.
-
-</Callout>
+* [Orders](/docs/manage/orders#orders-list-view) → **Actions → Delete Test Orders** removes all test orders. Test subscriptions remain in the store.
+* [Subscriptions](/docs/manage/subscriptions-guide#subscriptions-list-view) → **Actions → Delete Test Subscriptions** removes all test subscriptions and their linked test orders.
 
 ## Test Order Concepts
 
@@ -43,7 +42,7 @@ Test orders differ from real orders in a variety of ways:
 * Test orders are not automatically sent to [fulfillment locations](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations) for shipping.  However, manually [Requesting Fulfillment](/docs/manage/orders/order-management#force-fulfillment) on a test order _will_ post the order to the fulfillment location.
 * Test orders do not affect Inventory allocation counts
 * Test orders are excluded from Order List View exports
-* Test orders do not perform gateway transactions and are always successful
+* NEXT test cards skip the payment gateway. Use the [Test Gateway](/docs/features/payments/gateways/test-gateway) to test gateway responses.
 
 <Callout type="info">
 
