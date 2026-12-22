@@ -1,0 +1,32 @@
+---
+title: Order value offers for campaigns and a new design for apps
+publishedAt: "2026-12-16"
+tags:
+  - Campaigns
+  - Dashboard
+  - Fulfillment
+  - Payments
+summary: "Campaigns can now offer free shipping once an order reaches a set value after discounts, with a separate threshold for each currency. Many apps managed by NEXT now have the new dashboard design…"
+---
+
+## New Features
+
+- [Campaigns](https://docs.nextcommerce.com/docs/apps/campaigns-app) can now offer free shipping once an order reaches a set value after discounts, with a separate threshold for each currency.
+
+## Improvements
+
+- Many apps managed by NEXT now have the new dashboard design.
+- Improved the accuracy of campaign conversion rate reporting.
+- Checkout error messages on campaigns can now be translated, to help shoppers understand what went wrong and fix it in their own language.
+- Komon Express is now available as a shipping carrier, with tracking links for customers and tracking uploads to PayPal.
+- Store staff now get an email when PayPal keeps refusing tracking uploads, with a reminder to reconnect the account.
+- [Shop Sync](https://docs.nextcommerce.com/docs/apps/shop-sync) now supports Shopify's expiring access tokens, so merchants can connect Shopify apps created on or after December 1, 2026.
+- Subscriptions list on the [Admin API](https://developers.nextcommerce.com/docs/admin-api) and the Markets settings page in the dashboard both got query improvements for faster load times.
+
+## Bug Fixes
+
+- Fixed an issue where updating an order's shipping address switched it to another country when the shipping method didn't include the original one.
+- Fixed an issue where some PayPal checkouts ended in an error because the order had already been created.
+- Fixed an issue where some merchants couldn't connect their Shopify account to Shop Sync after entering their client ID and secret.
+- Fixed an issue where Meta purchase events were sent without a phone number, even when the order's address had one.
+- Fixed an issue where address suggestions opened over the campaign checkout after the shopper had already left the address field.
