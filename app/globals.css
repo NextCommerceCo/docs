@@ -4,10 +4,11 @@
 
 @source "../lib/source.ts";
 
-/* Canonical token source: design-system/tokens/ + fumadocs-bridge.css */
+/* This file owns the site's colors. Developer docs uses the same values for
+   the --color-fd-* variables set below. */
 
-/* Light: the solid blue (#3366fc, --ds-primary-solid) because fd-primary is
-   also link text on white, where #3c7dff is 3.77:1. Dark keeps #3c7dff. */
+/* Light: the solid blue (#3366fc) because fd-primary is also link text on
+   white, where #3c7dff is 3.77:1. Dark keeps #3c7dff. */
 :root {
   --color-fd-primary: #3366fc;
   --color-fd-primary-foreground: #ffffff;
