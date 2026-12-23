@@ -49,6 +49,25 @@ Checkout link parameters can be broadly split into two groups: Cart Parameters, 
 | `currency` | currency code                   | Set the currency for the cart and product prices                                                         |
 | `replace`  | true/false                      | replace existing cart, default is true                                                                   |
 
+#### When a Link Doesn't Match Your Store
+
+If part of a Checkout Link can't be used, the rest of the link still applies. Neither you nor the customer sees a message about what changed.
+
+| In the link | What the checkout does |
+| --- | --- |
+| A subscription schedule the product doesn't offer, or a product without subscriptions enabled | Adds the product as a one-time purchase, so no subscription starts |
+| A quantity above your store's limit | Lowers the quantity to the limit. This is the [Cart Max Item Quantity](/docs/start-here/get-started/checkout-settings-and-policies#cart-max-item-quantity) setting, which is 5 per product unless you change it |
+| A voucher code that doesn't exist, isn't active, has expired, or gives no discount on this cart | Leaves the code out, and the customer pays the price without it. Write codes in capital letters: a lower-case code in a link isn't recognized |
+| A product that doesn't exist, can't be purchased, or has no price in the link's currency | Leaves the product out. If the cart ends up empty, the checkout doesn't open |
+
+Checkout Links don't set shipping. If the cart doesn't qualify for free shipping, the shipping charge is added to the first order and, for subscriptions, to every renewal.
+
+<Callout type="warn">
+
+Open each link in a private browser window before you publish it. Check the products, quantities, discount, and shipping, and for a subscription link, check that the checkout shows the renewal schedule. The schedule must match one of the billing intervals in the product's [Purchase Options](/docs/build-a-store/catalogue/add-products#purchase-options).
+
+</Callout>
+
 #### Attribution Parameters
 
 In addition to populating items into the cart, you can pass marketing source attribution parameters to attribute the order to your marketing channel.  Marketing sources values can be viewed across all orders via [reports](/docs/analytics/orders-reports#orders-overview).
