@@ -4,7 +4,7 @@ description: "Connect one or more domain names to your storefront and emails"
 ---
 <Callout type="warning">
 
-**Using Campaigns?** Storefront domains and Campaign domains are configured in different places. This page covers **storefront domains** — used for checkout links, PayPal, Apple Pay, and your store's public-facing pages. To add or change a domain for a Campaign funnel, go to **Sales Channels > Campaigns > Settings > Add Domain**. See [Campaigns App Domain Allowlist](/docs/apps/campaigns-app#configure-campaigns-app) for details.
+**Using Campaigns?** Storefront domains and Campaign domains are configured in different places. This page covers **storefront domains** — used for checkout links, PayPal, Apple Pay, and your store's public-facing pages. To add or change a domain for a Campaign funnel, go to **Sales Channels > Campaigns > Domains > Add Domain**. See [Campaigns App Domain Allowlist](/docs/apps/campaigns-app#configure-campaigns-app) for details.
 
 </Callout>
 
@@ -22,11 +22,20 @@ Every store requires a Primary Domain before live commerce can be enabled. If yo
 
 The Primary Domain is used for [Checkout Links](/docs/manage/customers/checkout-links) created from customer carts via the Dashboard, as well as other links to your storefront, including express and redirect payment methods such as [PayPal](/docs/features/payments/paypal) and [Apple Pay](/docs/features/payments/apple-pay).
 
-You must point your domain name's DNS settings so that it will resolve to your NEXT store.
+<Callout type="warning" title="Changing DNS moves your visitors">
+
+If this domain already shows a live website, such as a Shopify store, pointing it to NEXT replaces that site for visitors. To keep the site, use a subdomain you do not already use, such as `shop.yourbrand.com`. If visitors use `www.yourbrand.com`, contact NEXT support before you change DNS for the root domain, `yourbrand.com`. Do not change your existing email (MX) records. Also check the value of each MX record, which is the name of your mail server. If it is `yourbrand.com` itself, or a name that points to `yourbrand.com`, changing the root domain's A record can stop your email. Use an unused subdomain for your store instead.
+
+</Callout>
 
 Next Commerce strongly recommends [Cloudflare](https://www.cloudflare.com/plans/) for your domain names.  Cloudflare's Free account includes management tools to simplify your store setup, security, and administration.
 
-It’s important that both the root WWW and CNAME DNS settings are pointed to **dns.29next.store**
+1. In **Settings > Domains**, choose **Add Domain** and enter the exact domain you want to use, without `https://`. Your first domain becomes your Primary Domain as soon as you add it, so finish these steps before you share store links.
+2. On the domain's page (choose **View** in the list to reopen it), add the DNS record for that domain only. If **Connect Domain** is shown, it can add the record for you. Check what it will change before you approve it. Otherwise, copy the record under **Manual DNS Setup** to your DNS provider.
+   * A subdomain such as `shop.yourbrand.com` uses a CNAME record to `dns.29next.store`.
+   * A root domain such as `yourbrand.com` uses an A record. Copy its value from this screen.
+3. Choose **Check DNS**. DNS changes can take time, so check again later if it is not ready. The domain is ready when **Connected** shows **Yes** in the domain list.
+4. If you have more than one domain, choose **Make Primary** on the one your checkout links should use, but only after it is connected.
 
 ### Email Sending Domains
 

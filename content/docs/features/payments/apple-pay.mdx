@@ -28,6 +28,12 @@ When you've added a supported payment gateway, enabling Apple Pay is simple:
 * From the **Settings > Payments** view, choose a gateway ID
 * On the Gateway Detail view, under **Apple Pay,** click **Enable**
 
+If you use [Campaigns App](/docs/apps/campaigns-app), enabling Apple Pay on a gateway does not add it to campaigns you already have. For each campaign that should offer it, go to **Sales Channels > Campaigns**, open the campaign and choose **Settings**. Then:
+
+* Check that **Payment Gateway Group** is a group that includes this gateway.
+* Add **Apple Pay** under **Payment Methods** (offered on the checkout), **Express Payment Methods** (buttons above the checkout form), or both, then choose **Save Changes**.
+* In the Campaigns App menu, open **Domains** and find the campaign's live domain. If **Apple Pay Verification** shows **Requires Setup**, choose it and follow the steps. You may need your developer to add a file to the domain.
+
 <Callout type="info">
 
 Apple Pay registers your store's [primary domain](/docs/start-here/get-started/link-domains#domains) for authenticating payments.

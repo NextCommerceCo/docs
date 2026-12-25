@@ -6,15 +6,21 @@ description: "Set up Shipping Methods, Prices, and Fulfillment Locations"
 
 Navigate to **Settings > Fulfillment** to add or edit fulfillment locations in your store.  A Location is equivalent to a fulfillment provider's physical warehouse.
 
-Enter a name for the location and choose its **Processing By** integration. Choose **Manual** if your team handles fulfillment directly. Open the location to manage its **Location Address** and **Destination Countries**.
+**If a supplier or warehouse ships for you,** set up its app before you add a location. Some apps, such as ShipStation, ask you to pick one of your locations. Others add their own. If no app fits, ask NEXT support about other ways to connect. Be careful about adding a supplier as a user with the **Orders** permission. It lets them see customer details, edit orders, and issue refunds on every order in your store.
+
+**If you ship orders yourself, or your app needs a location to pick,** choose **Add Location** and enter a name and address. Locations you add start as **Manual**, shown in the **Processing By** column. NEXT does not send a Manual location's orders to anyone. Your team ships them and chooses **Fulfill Items** on the order.
+
+Open the location to manage its **Location Address** and **Destination Countries**.
 
 Set up **Allowed Destination Countries** to define which countries this Location can serve, and to give orders from those countries priority routing to this Location.  This field is the highest-priority input to [Location-Based Routing](/docs/features/fulfillment-guide/location-based-routing) — leaving it empty means the Location serves every country but isn't prioritized for any.  Note: the Location's name (e.g. "US Warehouse") has no effect on routing; only the Allowed Destinations list does.
 
-For automated fulfillment by [Shipstation](/docs/apps/shipstation) or another supported integration, set up the corresponding **App** first, then return to the Location setup to update the **Processing By** setting.
+For automated fulfillment by [Shipstation](/docs/apps/shipstation) or another supported integration, set up the corresponding **App**. The app sets **Processing By** for its location. You cannot change it on the location itself. Then go to **Settings > Fulfillment** and check that **Processing By** shows the app for every location it ships from, and that no Manual location is set to serve the same countries by mistake.
+
+Whether you or an app added the location, check that each product it ships is linked to it. On the product's **Inventory** card, choose **Add Location**, pick it, and choose **Save**. If you track stock for the product, enter the **Number in Stock** at that location before you save. If the product has variants, choose **Edit** beside each variant and do this there. NEXT only sends an order to a location its products are linked to. See [Inventory](/docs/build-a-store/catalogue/inventory).
 
 <Callout type="success" title="Preparing to Go Live?">
 
-Physical-product stores need at least one fulfillment location and one shipping method with pricing in each selling currency. If an app such as ShipStation or Shop Sync handles fulfillment, return to the location after app setup and confirm **Processing By** points to the correct integration.
+Physical-product stores need at least one fulfillment location and one shipping method with pricing in each selling currency. If an app such as ShipStation or Shop Sync handles fulfillment, check after app setup that the **Processing By** column in **Settings > Fulfillment** shows the correct app for the location.
 
 </Callout>
 
@@ -55,7 +61,7 @@ All stores use [single-page checkout](/docs/start-here/get-started/checkout-sett
 
 Go to **Settings > Markets**, open a market, and choose **Manage** beside **Shipping & Fulfillment**. Review the shipping methods and fulfillment locations serving that country, and confirm shipping prices in the market's currency.
 
-Place a test order to check shipping availability, price, and fulfillment routing before launch.
+Place a [test order](/docs/manage/orders/test-orders) to check shipping availability, price, and fulfillment routing before launch. Open the order to see its **Fulfillment Location**. Do not choose **Request Fulfillment** to check this, because the location could ship the order.
 
 ### Fulfillment Settings
 

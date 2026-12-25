@@ -6,7 +6,7 @@ Campaigns App simplifies and accelerates the deployment of custom marketing funn
 
 <Callout type="success" title="Preparing to Go Live?">
 
-Add each launch domain to the Campaigns App allowlist and mark production traffic as **Production**. Development domains can accept live orders, but analytics tracking events are not recorded for them.
+Work through the **Before launch** list under [Set Up a Campaign](#set-up-a-campaign). It covers your domains, API key, payment gateways, and a test order.
 
 </Callout>
 
@@ -28,16 +28,21 @@ Learn more about the [NEXT Campaigns API](https://developers.nextcommerce.com/do
 
 ## Set Up a Campaign
 
-A campaign can take orders after two steps:
+Set up the campaign in the dashboard in two steps:
 
 1. **Create the campaign** - name, currency, language, shipping, and payments. See [Create a Campaign](#create-a-campaign) below.
 2. **Create its offers** - choose the store products the funnel sells and the discount for each quantity tier. Selecting products in an offer adds them to the campaign, so there is no separate product setup step. See [Campaigns Offers & Discounts](/docs/apps/campaigns-app/campaigns-offers-and-discounts).
 
-Then allow the funnel's domains under Campaigns App **Settings**, and give your developer the campaign's API key from **Developer**.
+Before launch:
+
+* In Campaigns App **Domains**, add each domain the funnel uses. Orders from a domain that is not listed are refused. New domains start as **Development**, so set live domains to **Production** or their analytics will not be recorded. Both types accept live orders.
+* Open the campaign, choose **Developer**, and give your developer the campaign's API key.
+* In the campaign's **Settings**, check which **Payment Gateway Group** it uses. Then check under **Settings > Payments** in your store that the group contains your live gateways and not the Test Gateway. If your developer's code names a gateway or gateway group, ask them to check that it is the live one.
+* Place a [test order](/docs/manage/orders/test-orders) on the live domain with a NEXT test card, and do not request fulfillment on it. Test cards skip the payment gateway, so this does not test your live gateway.
 
 <Callout type="info" title="Manage campaigns over the Admin API">
 
-Campaigns, products (packages), shipping methods, and offers can also be created, cloned, and updated programmatically through the [Campaigns Admin API](https://developers.nextcommerce.com/docs/campaigns/admin-api). Allowed domains are still configured in Campaigns App **Settings**.
+Campaigns, products (packages), shipping methods, and offers can also be created, cloned, and updated programmatically through the [Campaigns Admin API](https://developers.nextcommerce.com/docs/campaigns/admin-api). Allowed domains are still configured in Campaigns App **Domains**.
 
 </Callout>
 
@@ -45,7 +50,7 @@ Campaigns, products (packages), shipping methods, and offers can also be created
 
 Open **Sales Channels > Campaigns** from the dashboard sidebar.
 
-From the Campaigns App sidebar, select **Settings**.
+From the Campaigns App sidebar, select **Domains**.
 
 * Select **Add Domain** to whitelist a domain for your custom marketing funnel.
 * Specify the domain's **Environment** - whether it should be used for **Development** or **Production**.

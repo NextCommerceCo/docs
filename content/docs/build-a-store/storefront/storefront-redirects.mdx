@@ -4,6 +4,12 @@ description: "Set up URL redirects with static paths or regular expressions"
 ---
 URL redirects let you send visitors and search engines from one URL to another.  This is useful when you rename a page, move content to a new location, or need to point storefront paths to external resources.  Manage redirects from **Settings > Redirects**.
 
+<Callout type="warn">
+
+Redirects apply even when a page already exists at that address, and a saved rule reaches your live storefront within about a minute. A rule that is too broad can block your checkout, order status, and customer account pages. Browsers can also remember a redirect after you delete it, so check both addresses before you save.
+
+</Callout>
+
 ## Creating a Redirect
 
 Choose **Add Redirect** to open the redirect form:
@@ -15,6 +21,15 @@ Choose **Add Redirect** to open the redirect form:
 
 Check the **Match using regular expressions** option to use regex patterns in both the From and To fields.  This lets you create flexible redirects that match multiple URLs with a single rule.
 
+To redirect one page, such as your homepage (`/`), leave the option unchecked. The rule then applies only to that exact address. It does not apply to the same address with `?` text after it, such as an ad tracking link.
+
+With the option checked:
+
+* **A pattern matches from the start of the address, and anything can follow it.** `/old` also matches `/older-page/`, and `/` matches every storefront page. Add `$` at the end to match only that address.
+* **The address includes any `?` text.** Capital and small letters must match.
+* **Text the pattern does not match is kept.** `/old/` to `/new/` sends `/old/item/` to `/new/item/`. To drop the rest, end the pattern with `(.*)`.
+* **The pattern must not match the new address.** `/blog` to `/blog-new` never finishes loading, because `/blog` also matches `/blog-new`.
+
 Regex redirects support capture groups, so you can reference matched segments in the destination path using `$1`, `$2`, etc.
 
 **Examples:**
@@ -23,11 +38,11 @@ Regex redirects support capture groups, so you can reference matched segments in
 |------|----|--------|
 | `/blog/(.*)` | `/articles/$1` | `/blog/my-post` → `/articles/my-post` |
 | `/products/old-(.*)` | `/shop/$1` | `/products/old-widget` → `/shop/widget` |
-| `/support/(.*)-manual.pdf` | `https://cdn.29next.store/media/uploads/$1-manual-v2.pdf` | Redirect storefront document links to updated CDN files |
+| `/support/(.*)-manual\.pdf` | `https://cdn.29next.store/media/uploads/$1-manual-v2.pdf` | Redirect storefront document links to updated CDN files. In a pattern, write a dot as `\.` so it matches only a dot |
 
 <Callout type="warn">
 
-Invalid regular expressions are silently ignored.  Test your regex patterns before relying on them in production.
+Invalid regular expressions are silently ignored.  Compare your pattern with addresses it should and should not match before you save, and save at a quiet time. After a minute, open a private browser window and check the redirected address, your homepage, a product page, your checkout, and the status page of a test order. If the wrong page redirects, edit or delete the rule, wait a minute, and check again in a new private window.
 
 </Callout>
 
@@ -40,6 +55,6 @@ Invalid regular expressions are silently ignored.  Test your regex patterns befo
 
 <Callout type="info">
 
-Redirects are evaluated on every storefront request that does not match an existing page.  Keep your redirect list focused on paths that are actually in use to avoid unnecessary processing.
+Redirects are checked on every storefront request, including requests for pages that exist.  Keep your redirect list focused on paths that are actually in use to avoid unnecessary processing.
 
 </Callout>

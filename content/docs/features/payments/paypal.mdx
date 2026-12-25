@@ -11,6 +11,8 @@ PayPal is a payment method offering a variety of payment features both in the st
 * Choose **Connect PayPal Account** to link your PayPal account with an automated flow.
 * Optionally, choose **Add Manual Account** to connect your PayPal REST API credentials manually to your store.
 
+If you use [Campaigns App](/docs/apps/campaigns-app), turning on PayPal for your store does not add it to campaigns you already have. For each campaign that should offer it, go to **Sales Channels > Campaigns**, open the campaign and choose **Settings**. If **PayPal Account** is filled in, check that it is your Live account. If it is blank, the campaign uses your store's default PayPal account, so check that the default is Live and not Sandbox. Add **PayPal** under **Payment Methods** (offered on the checkout), **Express Payment Methods** (buttons above the checkout form), or both, then choose **Save Changes**.
+
 <Callout type="info">
 
 Next Commerce supports the use of multiple PayPal accounts in a single store.  The Default account will be used for storefront checkouts, but over the Admin API you can designate a PayPal account ID to use for external checkout flows.

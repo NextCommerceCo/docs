@@ -2,6 +2,16 @@
 title: "Refund Items & Orders"
 description: "The Refund view provides multiple ways to issue refunds and cancel line items"
 ---
+<Callout type="warn" title="Using Shop Sync?">
+
+Start the refund in your main Shopify store, the one connected to Shop Sync. Do not start it in NEXT or in a separate Shop Pay store. Shop Sync copies the refund to NEXT, and NEXT returns the money to the customer. To stop an item from shipping, choose it in the Shopify refund and restock it. Items you do not restock still ship.
+
+A few minutes later, open the order in NEXT and check that the refund is listed under **Transactions** as **Succeeded**. If it is pending, wait and check again. If it is missing or failed, contact NEXT support. Do not refund it again in Shopify or NEXT.
+
+Refund in NEXT, using the steps below, only when the order or item is not in your main Shopify store, or the order there has no **Refund** option. Refunds made in NEXT do not show in Shopify. First check that neither place already shows this refund, so the customer is not refunded twice.
+
+</Callout>
+
 ## Refund Order Items
 
 To refund specific items from an order, from the [Order Details View](/docs/manage/orders/order-management#order-details-view), choose **Refund.**
@@ -12,7 +22,7 @@ The Refund view offers several options to process refunds against both order lin
 
 To be eligible for refunds, orders should have payment status as **Paid, Partially Paid,** or **Partially Refunded.**
 
-Orders with a payment status of **Authorized** must have payments **Captured** before they can be refunded.  More on [Authorize & Capture](/docs/features/payments/authorize-and-capture-payments) payment flows.
+If the payment status is **Authorized**, the customer has not been charged yet. Do not capture the payment just to refund it. To cancel an order that has not shipped, choose **More Actions > Cancel Order** and tick **Process Payment Refund**, which voids the payment. If any item is **Processing**, [request cancellation](/docs/manage/orders/order-management#fulfillment-events) first and wait for it to be accepted.  More on [Authorize & Capture](/docs/features/payments/authorize-and-capture-payments) payment flows.
 
 </Callout>
 
@@ -20,7 +30,7 @@ Orders with a payment status of **Authorized** must have payments **Captured** b
 
 [Processing](/docs/manage/orders/order-statuses#fulfillment-statuses) status order items are not available to be refunded directly.  Since they are in the process of being fulfilled, they must first be canceled at the fulfillment partner using the [Request Cancellation](/docs/manage/orders/order-management#fulfillment-events) option (for supported integrations).
 
-Amounts in the **Refund Amount** field are freely editable, up to the amount that remains available for refunding on the corresponding payment transaction. Selecting specific line items to refund, where possible, is optional but recommended.
+Amounts in the **Refund Amount** field are freely editable, up to the amount that remains available for refunding on the corresponding payment transaction. Selecting items is optional, but items you do not select [can still ship](#partially-refund-orders).
 
 <Callout type="info">
 
@@ -42,6 +52,15 @@ When shipping costs have been charged to the customer, the option to **Refund Sh
 ## Partially Refund Orders
 
 It is always possible to bypass the selection of specific items for refunding, and simply process a refund against the payment transaction(s) on an order.
+
+<Callout type="warn" title="An amount-only refund does not stop shipping">
+
+If you enter an amount without selecting items, unshipped items stay on the order and can still ship, even after a full refund.
+
+* **Unfulfilled:** To stop an item, select it in the refund. To stop the whole order, choose **More Actions > Cancel Order** instead. Tick **Process Payment Refund** there to return the money. It is not ticked by default.
+* **Processing:** Use [Request Cancellation](/docs/manage/orders/order-management#fulfillment-events) first and wait for the fulfillment location to accept it. Do not choose **Cancel Request**, which does not tell the location to stop. Once the cancellation is accepted, the items go back to **Unfulfilled** but stay on the order and could still be sent. Remove them straight away using the **Unfulfilled** step above. If the location rejects the cancellation, or you do not see **Request Cancellation**, the order may still ship, so contact the location.
+
+</Callout>
 
 * Enter the desired amount to refund from a transaction in the **Refund Amount** field
 * Choose whether to send the customer a [Refund Notification](/docs/start-here/get-started/support-and-notifications#notifications) email
