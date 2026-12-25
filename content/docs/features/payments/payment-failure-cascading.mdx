@@ -23,6 +23,8 @@ When this setting is enabled, declined bankcard transactions will re-attempt _on
 * 3007 - Invalid Card
 * 3011 - Merchant Error
 
+Transactions that go through [3DS](/docs/features/payments/3ds2-payments) are not re-attempted.
+
 ## Manual Re-Attempt Flow
 
 Developers wishing to customize their decline re-attempt logic should use the following logic in their application.
