@@ -6,7 +6,7 @@ Campaigns App simplifies and accelerates the deployment of custom marketing funn
 
 <Callout type="success" title="Preparing to Go Live?">
 
-Work through the **Before launch** list under [Set Up a Campaign](#set-up-a-campaign). It covers your domains, API key, payment gateways, and a test order.
+Complete the **Before launch** list under [Set Up a Campaign](#set-up-a-campaign).
 
 </Callout>
 
@@ -28,17 +28,15 @@ Learn more about the [NEXT Campaigns API](https://developers.nextcommerce.com/do
 
 ## Set Up a Campaign
 
-Set up the campaign in the dashboard in two steps:
-
 1. **Create the campaign** - name, currency, language, shipping, and payments. See [Create a Campaign](#create-a-campaign) below.
 2. **Create its offers** - choose the store products the funnel sells and the discount for each quantity tier. Selecting products in an offer adds them to the campaign, so there is no separate product setup step. See [Campaigns Offers & Discounts](/docs/apps/campaigns-app/campaigns-offers-and-discounts).
 
 Before launch:
 
-* In Campaigns App **Domains**, add each domain the funnel uses. Orders from a domain that is not listed are refused. New domains start as **Development**, so set live domains to **Production** or their analytics will not be recorded. Both types accept live orders.
-* Open the campaign, choose **Developer**, and give your developer the campaign's API key.
-* In the campaign's **Settings**, check which **Payment Gateway Group** it uses. Then check under **Settings > Payments** in your store that the group contains your live gateways and not the Test Gateway. If your developer's code names a gateway or gateway group, ask them to check that it is the live one.
-* Place a [test order](/docs/manage/orders/test-orders) on the live domain with a NEXT test card, and do not request fulfillment on it. Test cards skip the payment gateway, so this does not test your live gateway.
+* In Campaigns App **Domains**, add each domain the funnel uses. Orders from unlisted domains are refused. Set live domains to **Production**. **Development** domains accept live orders but do not record analytics.
+* Give your developer the campaign's API key from **Developer**.
+* Check that the **Payment Gateway Group** in the campaign's **Settings** contains your live gateways and not the Test Gateway. If your developer's code names a gateway or group, check that it is the live one.
+* Place a [test order](/docs/manage/orders/test-orders) on the live domain with a NEXT test card. Do not request fulfillment on it. Test cards skip the payment gateway, so this does not test your live gateway.
 
 <Callout type="info" title="Manage campaigns over the Admin API">
 

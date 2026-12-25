@@ -86,7 +86,7 @@ Funnels with their own server-side integration use the [Admin API](https://devel
 
 <Callout type="warn" title="Using Shop Sync?">
 
-Start the refund in your main Shopify store, the one connected to Shop Sync, not in NEXT or your Shop Pay store. See [Refund Items & Orders](/docs/manage/orders/refund-items-and-orders) for the steps and the exceptions.
+Start refunds in your main Shopify store, the one connected to Shop Sync, not in NEXT or your Shop Pay store. See [Refund Items & Orders](/docs/manage/orders/refund-items-and-orders).
 
 </Callout>
 
@@ -94,7 +94,7 @@ Shop Pay orders appear in NEXT like any other order, with **Shop Pay** as the pa
 
 Fulfill Shop Pay orders from NEXT as usual. Don't fulfill the matching order in Shopify; tracking numbers from NEXT are sent to Shopify automatically when you ship.
 
-NEXT always captures Shop Pay payments as soon as the customer completes payment, regardless of the **Payment capture method** set in Shopify (**Settings > Payments**). There is nothing to capture or void manually. If you use Shop Sync, follow the warning at the top of this section to refund a payment. Otherwise, you can refund a Shop Pay payment, in full or in part, from the [Transactions Detail View](/docs/features/payments#transactions-detail-view) in NEXT.
+NEXT always captures Shop Pay payments as soon as the customer completes payment, regardless of the **Payment capture method** set in Shopify (**Settings > Payments**). There is nothing to capture or void manually. Unless you use Shop Sync, you can refund a Shop Pay payment, in full or in part, from the [Transactions Detail View](/docs/features/payments#transactions-detail-view) in NEXT.
 
 Refunds can show as pending until Shopify confirms them.
 

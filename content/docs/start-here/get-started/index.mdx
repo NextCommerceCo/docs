@@ -39,17 +39,17 @@ Follow the step-by-step Getting Started guides to configure the core settings ev
 
 Before you take live orders, check that:
 
-1. Your [primary domain](/docs/start-here/get-started/link-domains) is connected. If NEXT sends your customer emails, your **Default From Address** uses a verified [email sending domain](/docs/start-here/get-started/link-domains#email-sending-domains).
-2. Your live [payment gateways](/docs/start-here/get-started/add-payment-providers) cover every currency you sell in, and are in the gateway group each checkout uses. [NEXT Payments](/docs/features/payments/gateways/next-payments#setup) is not added to a group for you.
-3. You have a [fulfillment location and a shipping method](/docs/start-here/get-started/fulfillment-settings) with a price in each currency.
-4. [Sales tax](/docs/build-a-store/catalogue/tax-settings) is set up where you need to collect it.
-5. The [emails you want NEXT to send](/docs/start-here/get-started/support-and-notifications) are turned on.
+1. Your [primary domain](/docs/start-here/get-started/link-domains) is connected, and your [email sending domain](/docs/start-here/get-started/link-domains#email-sending-domains) is verified if NEXT sends your emails.
+2. Your live [payment gateways](/docs/start-here/get-started/add-payment-providers) cover every currency you sell in and are in the gateway group each checkout uses.
+3. If you ship physical products, you have a [fulfillment location and a shipping method](/docs/start-here/get-started/fulfillment-settings) with a price in each currency.
+4. [Sales tax](/docs/build-a-store/catalogue/tax-settings) is set up where required.
+5. The [notification emails](/docs/start-here/get-started/support-and-notifications) you need are turned on.
 6. At least one [product](/docs/build-a-store/catalogue/add-products) is ready to sell.
-7. If you use campaigns, each live [campaign domain](/docs/apps/campaigns-app#configure-campaigns-app) is added and set to **Production**, and your tracking is set up.
-8. A [test order](/docs/manage/orders/test-orders) with a NEXT test card goes through your checkout correctly. Do not request fulfillment on it. Test cards skip the payment gateway, so this does not test your live gateway.
-9. If you added the [Test Gateway](/docs/features/payments/gateways/test-gateway), it is deactivated.
+7. If you use campaigns, the [campaign launch steps](/docs/apps/campaigns-app#set-up-a-campaign) are complete.
+8. A [test order](/docs/manage/orders/test-orders) completes at checkout. Do not request fulfillment on it. Test cards skip the payment gateway, so this does not test your live gateway.
+9. The [Test Gateway](/docs/features/payments/gateways/test-gateway) is deactivated, if you added it.
 
-There are extra setup steps for [Campaigns App](/docs/apps/campaigns-app#set-up-a-campaign) and [NEXT Payments](/docs/features/payments/gateways/next-payments#setup). If you use Shop Sync, ask NEXT support for its setup and testing steps.
+If you use Shop Sync, ask NEXT support for its setup and testing steps.
 
 </Callout>
 
@@ -70,7 +70,7 @@ At this stage, configure [Sales Tax](/docs/build-a-store/catalogue/tax-settings)
 
 Apps and extensions can be enabled and configured at this stage. For example, if you plan to accept [PayPal](/docs/features/payments/paypal) in your checkout, you should enable the PayPal app and enter your account credentials before launch.
 
-For extensions related to shipping and fulfillment, such as [ShipStation](/docs/apps/shipstation), remember to return to [Fulfillment Settings > Locations](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations) after setup, and check that **Processing By** shows the app that should ship orders from each location.
+For extensions related to shipping and fulfillment, such as [ShipStation](/docs/apps/shipstation), remember to return to [Fulfillment Settings > Locations](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations) after setup, and check that **Processing By** shows the app for each location it ships from.
 
 Once your core settings have been configured, you’re ready to add products to your store’s product catalogue.
 

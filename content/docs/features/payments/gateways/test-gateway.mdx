@@ -8,16 +8,16 @@ The Test Gateway lets you place orders end to end without sending anything to a 
 
 <Callout type="warn">
 
-If your store already takes orders or has a live gateway, check your checkout with a [NEXT test card](/docs/manage/orders/test-orders) instead. Adding the Test Gateway does not turn off your live gateway, so checkout can still send a payment to the live gateway and charge a real card. Real checkouts sent to the Test Gateway do not charge the customer, and those orders are treated as tests. If your developer needs to test gateway responses such as declines, ask them to follow the [Testing Guide](https://developers.nextcommerce.com/docs/admin-api/guides/testing-guide#test-gateway).
+If your store takes orders or has a live gateway, use a [NEXT test card](/docs/manage/orders/test-orders) instead. With both gateways active, checkout can send real orders to the Test Gateway without charging the customer, or charge a real card through the live gateway. To test declines and other gateway responses, developers can follow the [Testing Guide](https://developers.nextcommerce.com/docs/admin-api/guides/testing-guide#test-gateway).
 
 </Callout>
 
-If your store is not live yet and has no live gateway:
+If your store has no live gateway yet:
 
 * From **Settings > Payments**, choose **Add Gateway**
 * Select **Test Gateway**
 * Leave **Add to Default Gateway Group** ticked, then choose **Create Gateway**
-* Before you take live orders, add your live gateway, and include it in your default gateway group if you have one. Then open the Test Gateway and choose **Deactivate**, which also removes it from your gateway groups
+* Before you take live orders, add your live gateway, and add it to your default gateway group if you have one. Then open the Test Gateway and choose **Deactivate**
 
 There are no credentials to enter.
 

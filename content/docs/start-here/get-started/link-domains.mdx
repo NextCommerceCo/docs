@@ -24,18 +24,20 @@ The Primary Domain is used for [Checkout Links](/docs/manage/customers/checkout-
 
 <Callout type="warning" title="Changing DNS moves your visitors">
 
-If this domain already shows a live website, such as a Shopify store, pointing it to NEXT replaces that site for visitors. To keep the site, use a subdomain you do not already use, such as `shop.yourbrand.com`. If visitors use `www.yourbrand.com`, contact NEXT support before you change DNS for the root domain, `yourbrand.com`. Do not change your existing email (MX) records. Also check the value of each MX record, which is the name of your mail server. If it is `yourbrand.com` itself, or a name that points to `yourbrand.com`, changing the root domain's A record can stop your email. Use an unused subdomain for your store instead.
+Pointing a domain to NEXT replaces any website it already shows. To keep that site, use an unused subdomain, such as `shop.yourbrand.com`. If visitors use `www.yourbrand.com`, contact NEXT support before you change DNS for the root domain, `yourbrand.com`.
+
+Do not change your existing email (MX) records. If an MX record points to your root domain, directly or through another name, changing the root domain's A record can stop your email. Use a subdomain instead.
 
 </Callout>
 
 Next Commerce strongly recommends [Cloudflare](https://www.cloudflare.com/plans/) for your domain names.  Cloudflare's Free account includes management tools to simplify your store setup, security, and administration.
 
-1. In **Settings > Domains**, choose **Add Domain** and enter the exact domain you want to use, without `https://`. Your first domain becomes your Primary Domain as soon as you add it, so finish these steps before you share store links.
-2. On the domain's page (choose **View** in the list to reopen it), add the DNS record for that domain only. If **Connect Domain** is shown, it can add the record for you. Check what it will change before you approve it. Otherwise, copy the record under **Manual DNS Setup** to your DNS provider.
+1. In **Settings > Domains**, choose **Add Domain** and enter the exact domain, without `https://`. Your first domain becomes the Primary Domain immediately, so connect it before you share store links.
+2. On the domain's page, choose **Connect Domain** if it is shown, and check what it will change before you approve it. Otherwise, copy the record under **Manual DNS Setup** to your DNS provider.
    * A subdomain such as `shop.yourbrand.com` uses a CNAME record to `dns.29next.store`.
    * A root domain such as `yourbrand.com` uses an A record. Copy its value from this screen.
-3. Choose **Check DNS**. DNS changes can take time, so check again later if it is not ready. The domain is ready when **Connected** shows **Yes** in the domain list.
-4. If you have more than one domain, choose **Make Primary** on the one your checkout links should use, but only after it is connected.
+3. Choose **Check DNS**. DNS changes can take time. The domain is ready when **Connected** shows **Yes** in the domain list.
+4. If you have more than one domain, choose **Make Primary** on the one your checkout links should use, once it is connected.
 
 ### Email Sending Domains
 

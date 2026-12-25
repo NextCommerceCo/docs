@@ -12,7 +12,7 @@ Developers - see the [Testing Guide](https://developers.nextcommerce.com/docs/ad
 
 <Callout type="warn">
 
-Test orders are not sent for shipping automatically. **Do not choose Request Fulfillment on a test order** unless you are testing fulfillment itself. It sends the order to your fulfillment location, which could ship it. If you do need to request fulfillment, first tell whoever ships your orders and pause automatic shipping.
+Test orders are not sent for shipping automatically. **Do not choose Request Fulfillment on a test order** unless you are testing fulfillment. The location could ship it, so tell them first.
 
 </Callout>
 
@@ -37,13 +37,13 @@ To check a renewal separately, see [Testing Subscriptions and Renewals](https://
 
 Both actions apply to the entire store, regardless of filters or selected rows. Confirm that your team has finished using the test data before you delete it.
 
-<Callout type="warn" title="Did anyone request fulfillment on a test order?">
+<Callout type="warn" title="Check for fulfillment requests first">
 
-Deleting test orders does not cancel them at your fulfillment location, and NEXT does not warn you. They could still ship. Before you delete anything:
+Deleting a test order does not cancel it at your fulfillment location, which could still ship it.
 
-1. In **Orders**, clear any search or filters, then choose **Filters** and set **Is Test Order** to **Yes**. Go through every page of results. Open the orders and check each **Timeline** for a fulfillment request. Do not rely on the fulfillment status in the list, because an order split between locations can show a different status.
-2. On each order that was sent, choose **Request Cancellation** and wait until it shows **Cancellation Accepted**. Do not choose **Cancel Request**, which does not tell the location to stop.
-3. If you do not see **Request Cancellation**, or the order does not show **Cancellation Accepted**, ask whoever ships your orders to stop it. Wait for them to confirm.
+1. In **Orders**, clear any search or filters, then set the **Is Test Order** filter to **Yes**. Check the **Timeline** of every order for a fulfillment request.
+2. For each order that was sent, choose **Request Cancellation**, not **Cancel Request**, and wait for **Cancellation Accepted**.
+3. If the cancellation is rejected or unavailable, ask the location to stop the order and wait for them to confirm.
 
 </Callout>
 

@@ -6,13 +6,13 @@ Before your store is ready to take live orders, you'll need to set up payment pr
 
 <Callout type="success" title="Preparing to Go Live?">
 
-Confirm at least one payment gateway or gateway group is configured for every currency you plan to accept. Before launch, place a [test order](/docs/manage/orders/test-orders) to check your checkout. NEXT test cards skip the payment gateway, so a successful test order does not show that your live gateway works.
+Confirm at least one payment gateway or gateway group is configured for every currency you plan to accept. Place a [test order](/docs/manage/orders/test-orders) to check your checkout. NEXT test cards skip the payment gateway, so this does not test your live gateway.
 
 </Callout>
 
 ## Adding a Payment Gateway
 
-NEXT Payments is not in the **Add Gateway** list. Follow [NEXT Payments setup](/docs/features/payments/gateways/next-payments#setup) to apply for it and add it to a gateway group.
+NEXT Payments is not in the **Add Gateway** list. See [NEXT Payments setup](/docs/features/payments/gateways/next-payments#setup).
 
 To add any other gateway, go to **Settings > Payments** and choose **Add Gateway**.
 
@@ -41,7 +41,7 @@ Some NEXT Payments methods must be enabled on the NEXT Payments account before t
 The **Default Gateway** for a given currency will be automatically selected on the storefront checkout, or for orders made over the API, for transactions in that currency.
 
 \
-To use multiple gateways on the storefront checkout, create a **Gateway Group**. Once a group is the default, your checkout chooses only from the gateways in it. A gateway that [re-attempts declined payments](/docs/features/payments/payment-failure-cascading) can still use its own group. First check that the live gateways in the group cover every currency, card type, and method (such as Apple Pay or Klarna) you accept. Before you take live orders, also [deactivate the Test Gateway](/docs/features/payments/gateways/test-gateway) if you added it. Then choose **Make Default** on the group in the **Gateway Groups** card under **Settings > Payments**.
+To use multiple gateways on the storefront checkout, create a **Gateway Group**. Your storefront checkout chooses from the gateways in the default group. Check that the group covers every combination of currency and payment method you accept, including each card type, and does not include the Test Gateway. Then choose **Make Default** on it in the **Gateway Groups** card under **Settings > Payments**.
 
 </Callout>
 
@@ -68,7 +68,7 @@ This rule prevents a gateway that does not support a given card type or currency
 
 ## General Payment Settings
 
-* Check that the live gateways in your Gateway Group cover every currency, card type, and method (such as Apple Pay or Klarna) you accept. Then set it as the default for your storefront by choosing **Make Default** on it in the **Gateway Groups** card under **Settings > Payments**.  Assigning a Gateway Group will override any previously configured "Default" gateway for each currency.
+* Set the default Gateway Group for your storefront by choosing **Make Default** on it in the **Gateway Groups** card, after checking that it covers every combination of currency and payment method you accept, including each card type.  Assigning a Gateway Group will override any previously configured "Default" gateway for each currency.
 * Enable **Throttle Attempts for Declining Bankcards** to allow three failed attempts per card within ten minutes. Further attempts with that card are blocked until the window passes.
 * Set **Disputes Handling** actions at this step, such as automating the adding of customers with payment disputes to [Block Lists](/docs/features/payments/block-lists), Cancelling Orders, and Canceling Subscriptions.
 * Set the **Subscription Cancel Reason** to assign to subscriptions that fail automatically due to failed recurring payments. Configure the rest of your subscription settings before launch if you sell subscriptions.

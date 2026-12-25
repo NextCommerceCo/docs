@@ -10,9 +10,9 @@ NEXT Payments is not added from the gateway list. It is created from your Next C
 
 <Callout type="warn">
 
-If your store already takes orders, look for a group with a **Default** badge in the **Gateway Groups** card under **Settings > Payments** before you apply. Without one, checkout can start using NEXT Payments as soon as it is approved, in any currency your other gateways do not accept.
+If your store already takes orders, set a default gateway group before you apply. Without one, checkout can start using NEXT Payments on approval, in any currency your other gateways do not accept.
 
-To control when it starts, first create a gateway group with only the live gateways you use now. Check that they cover every currency, card type, and method (such as Apple Pay or Klarna) you accept. Check each gateway's weight, because payments are split between them. Then choose **Make Default** on the group.
+In **Settings > Payments**, the default group has a **Default** badge in the **Gateway Groups** card. To set one, create a group with your current live gateways and set their weights. Check that they cover every combination of currency and payment method you accept, including each card type, then choose **Make Default**.
 
 </Callout>
 
@@ -20,13 +20,14 @@ To control when it starts, first create a gateway group with only the live gatew
 * Choose **Create New**
 * Complete the onboarding flow with your account setup details
 
-Once the account is approved, the gateway is added to your store's Payment Gateways automatically. There are no credentials to enter.
+Once the account is approved, the gateway is added to your store's Payment Gateways automatically. There are no credentials to enter. It is not added to a gateway group.
 
-The gateway is not added to a gateway group for you. Review its currencies, card types and payment flow straight away. If you use gateway groups, it takes a share of live transactions once you add it to a group that your checkout or a campaign uses. Every campaign that uses the group is affected, so check which ones do before you add it. If you added the [Test Gateway](/docs/features/payments/gateways/test-gateway), deactivate it. Before you rely on NEXT Payments for live orders:
+Before you use it for live orders:
 
-* **If you have a default group:** It has a **Default** badge in the **Gateway Groups** card under **Settings > Payments**. Note its name, then open the NEXT Payments gateway, select that group under **Gateway Groups**, and save. Check the weight of each gateway in the group.
-* **If you don't have a default group:** Choose **Add Gateway Group**. Add NEXT Payments and every other gateway you still want to use, so the group covers every currency, card type, and method (such as Apple Pay or Klarna) you accept, then save. Then choose **Make Default** on that group. From then on, your storefront checkout uses only the gateways in it.
-* **If you use campaigns:** For each campaign that should use NEXT Payments, open its **Settings** and check **Payment Gateway Group**. If it is a different group, add the gateway to that group too.
+* Check its currencies, card types, and payment flow.
+* Add it to your default gateway group and check the weights. If you have no default group, create one with every gateway you still want to use. Check that they cover every combination of currency and payment method you accept, including each card type, then choose **Make Default**. Your storefront checkout then chooses from the gateways in it.
+* Check the **Payment Gateway Group** in each campaign's **Settings**. Adding a gateway to a group affects every campaign that uses the group.
+* If you added the [Test Gateway](/docs/features/payments/gateways/test-gateway), deactivate it.
 
 ## Payment Methods
 
@@ -45,7 +46,7 @@ Cards accepted: Visa, Mastercard, AMEX, Discover, and JCB.
 
 TWINT and Swish are exclusive to NEXT Payments.
 
-To enable a method, apply for it in your NEXT Payments account first. Once approved, go to **Settings > Payments**, select the NEXT Payments gateway, and enable it from the **Alternative Payment Methods** card. If you already have campaigns, also add the method in each campaign's **Settings** under **Payment Methods**. See [Alternative Payment Methods](/docs/features/payments/stripe-apms) for the full detail on each.
+To enable a method, apply for it in your NEXT Payments account first. Once approved, go to **Settings > Payments**, select the NEXT Payments gateway, and enable it from the **Alternative Payment Methods** card. To offer it in existing campaigns, add it under **Payment Methods** in each campaign's **Settings**. See [Alternative Payment Methods](/docs/features/payments/stripe-apms) for the full detail on each.
 
 ## 3DS2
 

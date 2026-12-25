@@ -28,7 +28,7 @@ Most stores should enable at least:
 
 The Upcoming Renewal reminders in [Subscription Settings](/docs/manage/subscriptions-guide/subscription-settings#notifications) only send while the Subscription Renewal Notification is enabled.
 
-Merchants using Shop Sync to send NEXT orders to Shopify for fulfillment and customer communication should keep the NEXT notifications that Shopify already sends turned off, or **Disable** them on older stores where they are still Active, so customers don't get the same email twice. Start refunds in Shopify, then [check that each one went through in NEXT](/docs/manage/orders/refund-items-and-orders). Shop Sync copies them to NEXT, which returns the money and sends the refund email if **Refund Notification** is enabled. On Shopify's refund screen, untick the option that emails the customer, so they get one email. Subscriptions are managed in NEXT. Keep the Refund and subscription notifications enabled. To set up Shop Sync, contact NEXT support.
+Merchants using Shop Sync to send NEXT orders to Shopify for fulfillment and customer communication should keep the NEXT notifications that Shopify already sends turned off, or **Disable** them on older stores where they are still Active, so customers don't get the same email twice. Keep the Refund and subscription notifications enabled, because NEXT sends those. [Start refunds in Shopify](/docs/manage/orders/refund-items-and-orders) and untick the customer email there, so customers get one email. To set up Shop Sync, contact NEXT support.
 
 A few emails send regardless of their setting: the Order Invoiced notification, plus the emails for gift card delivery and payment collected. Resending an email from an order or subscription in the dashboard also sends it, even when that notification is disabled.
 
@@ -45,22 +45,22 @@ Configure a delay (in minutes) of the sending of the [Order Confirmation Notific
 
 ## Support Settings
 
-Go to **Support > Settings**. If **Support** is not in your menu, either it is not turned on for your store or your user does not have the **Support** permission. If your store does not use Support, skip this section.
+Go to **Support > Settings**. **Support** appears in the menu only if it is turned on for your store and your user has the **Support** permission.
 
 <Callout type="warning">
 
-To receive support email in NEXT, you add an MX record, the DNS setting that decides where email for a domain is delivered. Adding one to a domain that already receives email can stop email reaching your current inbox. Use a separate subdomain that you do not use for anything else, such as `support.yourbrand.com`, and leave your existing MX records unchanged.
+Receiving support email in NEXT requires an MX record, which decides where email for a domain is delivered. Adding it to a domain that already receives email can stop that email. Use a separate, unused subdomain, such as `support.yourbrand.com`, and leave your existing MX records unchanged.
 
 </Callout>
 
 ### Inbound Email Settings
 
-An MX record sends customer email to your [Support Tickets](/docs/manage/support#ticket-center). Use a separate subdomain, never the domain your company email uses.
+Email sent to your support address creates [Support Tickets](/docs/manage/support#ticket-center), linked to the customer's account when the sender's address matches.
 
 1. Add and verify the subdomain as an [Email Sending Domain](/docs/start-here/get-started/link-domains#email-sending-domains).
-2. In **Support > Settings**, set the **Support Ticket Email Prefix** and choose that subdomain as the **Support Email Domain**, then save. The prefix is the part before the @. For example, `help` and `support.yourbrand.com` give you `help@support.yourbrand.com`.
-3. Under **Inbound Email Settings**, check that **Domain** shows your support subdomain. If the table is empty or shows another domain, go back to step 2, choose the right subdomain and save again. Then copy the record (Domain, Type, Priority and Value) to your DNS provider.
-4. DNS changes can take time. Send a test email to the new address and check that it appears in **Support > Tickets** before you share the address. Emails from an address that matches a customer are linked to that customer.
+2. In **Support > Settings**, set the **Support Ticket Email Prefix** (the part before the @), choose the subdomain as the **Support Email Domain**, and save.
+3. Under **Inbound Email Settings**, check that **Domain** shows the support subdomain, then copy the record to your DNS provider.
+4. Send a test email and check that it appears in **Support > Tickets** before you share the address. DNS changes can take time.
 
 ### Ticket Types
 
