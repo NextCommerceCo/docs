@@ -28,7 +28,7 @@ Most stores should enable at least:
 
 The Upcoming Renewal reminders in [Subscription Settings](/docs/manage/subscriptions-guide/subscription-settings#notifications) only send while the Subscription Renewal Notification is enabled.
 
-Merchants using Shop Sync to send NEXT orders to Shopify for fulfillment and customer communication should keep the NEXT notifications that Shopify already sends turned off, or **Disable** them on older stores where they are still Active, so customers don't get the same email twice. Refunds and subscriptions are handled in NEXT, so keep the Refund and subscription notifications enabled. To set up Shop Sync, contact NEXT support.
+Merchants using Shop Sync to send NEXT orders to Shopify for fulfillment and customer communication should keep the NEXT notifications that Shopify already sends turned off, or **Disable** them on older stores where they are still Active, so customers don't get the same email twice. Keep the Refund and subscription notifications enabled, because NEXT sends those. When you [refund in Shopify](/docs/manage/orders/refund-items-and-orders), untick the customer email there. To set up Shop Sync, contact NEXT support.
 
 A few emails send regardless of their setting: the Order Invoiced notification, plus the emails for gift card delivery and payment collected. Resending an email from an order or subscription in the dashboard also sends it, even when that notification is disabled.
 
@@ -45,17 +45,22 @@ Configure a delay (in minutes) of the sending of the [Order Confirmation Notific
 
 ## Support Settings
 
-From the **Settings > Support** area, input the following support ticket and email settings such as the Support Ticket Email Prefix, as well as setting the Support Email Domain for your store.
+Go to **Support > Settings**. If you do not see **Support**, it is not turned on for your store, or your user does not have the **Support** permission.
 
 <Callout type="warning">
 
-To receive email in your Support Ticket center from your designated Support Email address, you must set up MX records on your domain name.
+Support email needs an MX record, and adding one to a domain that already receives email can stop that email. Use a separate, unused subdomain, such as `support.yourbrand.com`.
 
 </Callout>
 
 ### Inbound Email Settings
 
-MX records allow inbound customer support email sent to your domain to sync to [Support Tickets](/docs/manage/support#ticket-center) and map automatically to the customer’s account.  MX records must be added to your DNS settings via your domain name provider.
+Email sent to your support address creates [Support Tickets](/docs/manage/support#ticket-center), linked to the customer's account when the sender's address matches.
+
+1. Add and verify the subdomain as an [Email Sending Domain](/docs/start-here/get-started/link-domains#email-sending-domains).
+2. In **Support > Settings**, set the **Support Ticket Email Prefix** (the part before the @), choose the subdomain as the **Support Email Domain**, and save.
+3. Copy the record under **Inbound Email Settings** to your DNS provider.
+4. Once DNS has updated, send a test email and check that it appears in **Support > Tickets**.
 
 ### Ticket Types
 

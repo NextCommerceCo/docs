@@ -37,7 +37,19 @@ Follow the step-by-step Getting Started guides to configure the core settings ev
 
 <Callout type="success" title="Preparing to Go Live?">
 
-A store should have a primary domain, payment processing, fulfillment, shipping, notifications, and at least one sellable product configured before accepting live orders. Stores using apps such as Shop Sync, Campaigns App, or NEXT Payments may have additional setup requirements.
+Before you take live orders, check that:
+
+1. Your [primary domain](/docs/start-here/get-started/link-domains) is connected, and your [email sending domain](/docs/start-here/get-started/link-domains#email-sending-domains) is verified if NEXT sends your emails.
+2. Your live [payment gateways](/docs/start-here/get-started/add-payment-providers) cover every currency you sell in and are in the gateway group each checkout uses.
+3. If you ship physical products, you have a [fulfillment location and a shipping method](/docs/start-here/get-started/fulfillment-settings) with a price in each currency.
+4. [Sales tax](/docs/build-a-store/catalogue/tax-settings) is set up where required.
+5. The [notification emails](/docs/start-here/get-started/support-and-notifications) you need are turned on.
+6. At least one [product](/docs/build-a-store/catalogue/add-products) is ready to sell.
+7. If you use campaigns, the [campaign launch steps](/docs/apps/campaigns-app#set-up-a-campaign) are complete.
+8. A [test order](/docs/manage/orders/test-orders) completes at checkout. This does not test your live gateway.
+9. The [Test Gateway](/docs/features/payments/gateways/test-gateway) is deactivated, if you added it.
+
+If you use Shop Sync, ask NEXT support for its setup and testing steps.
 
 </Callout>
 
@@ -58,7 +70,7 @@ At this stage, configure [Sales Tax](/docs/build-a-store/catalogue/tax-settings)
 
 Apps and extensions can be enabled and configured at this stage. For example, if you plan to accept [PayPal](/docs/features/payments/paypal) in your checkout, you should enable the PayPal app and enter your account credentials before launch.
 
-For extensions related to shipping and fulfillment, such as [ShipStation](/docs/apps/shipstation), remember to return to [Fulfillment Settings > Locations](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations) after setup, and ensure that any locations are updated so the “Processing By” setting points orders to your preferred fulfillment app integration.
+For extensions related to shipping and fulfillment, such as [ShipStation](/docs/apps/shipstation), remember to return to [Fulfillment Settings > Locations](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations) after setup, and check that **Processing By** shows the app for each location it ships from.
 
 Once your core settings have been configured, you’re ready to add products to your store’s product catalogue.
 

@@ -10,6 +10,12 @@ Developers - see the [Testing Guide](https://developers.nextcommerce.com/docs/ad
 
 </Callout>
 
+<Callout type="warn">
+
+Test orders are not sent for shipping automatically, but **Request Fulfillment** does send them, and the location could ship them. To test fulfillment, tell the location first.
+
+</Callout>
+
 ## Create Test Orders
 
 To create a Test Order, use the following bankcard credentials to complete a checkout on your store.  These test credentials also work when creating test orders over the Admin API.
@@ -30,6 +36,16 @@ To check a renewal separately, see [Testing Subscriptions and Renewals](https://
 ## Deleting Test Orders
 
 Both actions apply to the entire store, regardless of filters or selected rows. Confirm that your team has finished using the test data before you delete it.
+
+<Callout type="warn" title="Check for fulfillment requests first">
+
+Deleting a test order does not cancel it at your fulfillment location, which could still ship it.
+
+1. In **Orders**, clear any search and filters, then set **Is Test Order** to **Yes**. Check each order's **Timeline** for a fulfillment request.
+2. If one was sent, choose **Request Cancellation**, not **Cancel Request**, and wait for **Cancellation Accepted**.
+3. If it is rejected or unavailable, ask the location to confirm the order is stopped.
+
+</Callout>
 
 * [Orders](/docs/manage/orders#orders-list-view) → **Actions → Delete Test Orders** removes all test orders. Test subscriptions remain in the store.
 * [Subscriptions](/docs/manage/subscriptions-guide#subscriptions-list-view) → **Actions → Delete Test Subscriptions** removes all test subscriptions and their linked test orders.

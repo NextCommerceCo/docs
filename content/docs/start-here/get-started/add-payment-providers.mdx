@@ -6,13 +6,15 @@ Before your store is ready to take live orders, you'll need to set up payment pr
 
 <Callout type="success" title="Preparing to Go Live?">
 
-Confirm at least one payment gateway or gateway group is configured for every currency you plan to accept. Before launch, place a test order to verify the checkout can route a payment successfully.
+Confirm at least one payment gateway or gateway group is configured for every currency you plan to accept. Place a [test order](/docs/manage/orders/test-orders) to check your checkout. This does not test your live gateway.
 
 </Callout>
 
 ## Adding a Payment Gateway
 
-To add a Gateway, go to **Settings > Payments** and choose **Add Gateway**.
+NEXT Payments is not in the **Add Gateway** list. See [NEXT Payments setup](/docs/features/payments/gateways/next-payments#setup).
+
+To add any other gateway, go to **Settings > Payments** and choose **Add Gateway**.
 
 On the following page, select the desired gateway integration and add your gateway specific access credentials to integrate the Gateway to the store.  Note that the required fields for specific gateway integrations may vary.
 
@@ -39,7 +41,7 @@ Some NEXT Payments methods must be enabled on the NEXT Payments account before t
 The **Default Gateway** for a given currency will be automatically selected on the storefront checkout, or for orders made over the API, for transactions in that currency.
 
 \
-To use multiple gateways on the storefront checkout, create a **Gateway Group**, and assign it to your storefront checkout via Settings > Payments > Settings > Default Gateway Group.
+To use multiple gateways on the storefront checkout, [create a Gateway Group](#create-gateway-groups) and [make it the default](#general-payment-settings).
 
 </Callout>
 
@@ -66,7 +68,7 @@ This rule prevents a gateway that does not support a given card type or currency
 
 ## General Payment Settings
 
-* Assign a Gateway Group to use as the default on your storefront with the **Default Gateway Group** setting.  Assigning a Gateway Group will override any previously configured "Default" gateway for each currency.
+* Set the default Gateway Group for your storefront by choosing **Make Default** on it in the **Gateway Groups** card. First check that it covers every combination of currency, payment method, and card type you accept, and does not include the Test Gateway.  Assigning a Gateway Group will override any previously configured "Default" gateway for each currency.
 * Enable **Throttle Attempts for Declining Bankcards** to allow three failed attempts per card within ten minutes. Further attempts with that card are blocked until the window passes.
 * Set **Disputes Handling** actions at this step, such as automating the adding of customers with payment disputes to [Block Lists](/docs/features/payments/block-lists), Cancelling Orders, and Canceling Subscriptions.
 * Set the **Subscription Cancel Reason** to assign to subscriptions that fail automatically due to failed recurring payments. Configure the rest of your subscription settings before launch if you sell subscriptions.

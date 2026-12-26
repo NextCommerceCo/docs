@@ -12,7 +12,15 @@ NEXT Payments is not added from the gateway list. It is created from your Next C
 * Choose **Create New**
 * Complete the onboarding flow with your account setup details
 
-Once the account is approved it loads into your store's Payment Gateways automatically and is available for live transactions. There are no credentials to enter.
+Once the account is approved, the gateway is added to your store's Payment Gateways automatically. There are no credentials to enter. It is not added to a gateway group.
+
+Before you use it for live orders:
+
+* Check its currencies, card types, and payment flow.
+* If you have a default gateway group, add NEXT Payments to it and set the weight. Your storefront checkout does not use it until you do.
+* If you have other gateways but no default group, [create a group](/docs/start-here/get-started/add-payment-providers#create-gateway-groups) with every gateway you still need, then [make it the default](/docs/start-here/get-started/add-payment-providers#general-payment-settings).
+* To use it in campaigns, add it to the **Payment Gateway Group** chosen in each campaign's **Settings**. This changes every campaign that uses the group.
+* Deactivate the [Test Gateway](/docs/features/payments/gateways/test-gateway), if you added it.
 
 ## Payment Methods
 
@@ -31,7 +39,7 @@ Cards accepted: Visa, Mastercard, AMEX, Discover, and JCB.
 
 TWINT and Swish are exclusive to NEXT Payments.
 
-To enable a method, apply for it in your NEXT Payments account first. Once approved, go to **Settings > Payments**, select the NEXT Payments gateway, and enable it from the **Alternative Payment Methods** card. See [Alternative Payment Methods](/docs/features/payments/stripe-apms) for the full detail on each.
+To enable a method, apply for it in your NEXT Payments account first. Once approved, go to **Settings > Payments**, select the NEXT Payments gateway, and enable it from the **Alternative Payment Methods** card. To offer it in existing campaigns, add it under **Payment Methods** in each campaign's **Settings**. See [Alternative Payment Methods](/docs/features/payments/stripe-apms) for the full detail on each.
 
 ## 3DS2
 

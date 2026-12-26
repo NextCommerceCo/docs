@@ -6,15 +6,19 @@ description: "Set up Shipping Methods, Prices, and Fulfillment Locations"
 
 Navigate to **Settings > Fulfillment** to add or edit fulfillment locations in your store.  A Location is equivalent to a fulfillment provider's physical warehouse.
 
-Enter a name for the location and choose its **Processing By** integration. Choose **Manual** if your team handles fulfillment directly. Open the location to manage its **Location Address** and **Destination Countries**.
+To add a location, choose **Add Location** and enter a name and address. New locations are **Manual**: NEXT does not send their orders to anyone, and your team ships them with **Fulfill Items** on the order.
+
+Open the location to manage its **Location Address** and **Destination Countries**.
 
 Set up **Allowed Destination Countries** to define which countries this Location can serve, and to give orders from those countries priority routing to this Location.  This field is the highest-priority input to [Location-Based Routing](/docs/features/fulfillment-guide/location-based-routing) — leaving it empty means the Location serves every country but isn't prioritized for any.  Note: the Location's name (e.g. "US Warehouse") has no effect on routing; only the Allowed Destinations list does.
 
-For automated fulfillment by [Shipstation](/docs/apps/shipstation) or another supported integration, set up the corresponding **App** first, then return to the Location setup to update the **Processing By** setting.
+For automated fulfillment by [Shipstation](/docs/apps/shipstation) or another supported integration, set up the corresponding **App**. ShipStation needs the location to exist first. Other apps add their own. Then check that **Processing By** shows the app for each location it ships from, and that no Manual location serves the same countries.
+
+Link each product to the location that ships it, or NEXT will not send its orders there. On the product's **Inventory** card, or under **Edit** for each variant, choose **Add Location**. See [Inventory](/docs/build-a-store/catalogue/inventory).
 
 <Callout type="success" title="Preparing to Go Live?">
 
-Physical-product stores need at least one fulfillment location and one shipping method with pricing in each selling currency. If an app such as ShipStation or Shop Sync handles fulfillment, return to the location after app setup and confirm **Processing By** points to the correct integration.
+Physical-product stores need at least one fulfillment location and one shipping method with pricing in each selling currency.
 
 </Callout>
 
@@ -55,7 +59,7 @@ All stores use [single-page checkout](/docs/start-here/get-started/checkout-sett
 
 Go to **Settings > Markets**, open a market, and choose **Manage** beside **Shipping & Fulfillment**. Review the shipping methods and fulfillment locations serving that country, and confirm shipping prices in the market's currency.
 
-Place a test order to check shipping availability, price, and fulfillment routing before launch.
+Place a [test order](/docs/manage/orders/test-orders) to check shipping availability, price, and the order's **Fulfillment Location** before launch. Do not choose **Request Fulfillment**, because the location could ship it.
 
 ### Fulfillment Settings
 

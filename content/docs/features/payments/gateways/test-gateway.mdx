@@ -6,8 +6,18 @@ The Test Gateway lets you place orders end to end without sending anything to a 
 
 ## Setup
 
+<Callout type="warn">
+
+If your store takes orders or has a live gateway, use a [NEXT test card](/docs/manage/orders/test-orders) instead. With both gateways active, checkout can send real orders to the Test Gateway without charging the customer.
+
+</Callout>
+
+If your store has no live gateway yet:
+
 * From **Settings > Payments**, choose **Add Gateway**
 * Select **Test Gateway**
+* Leave **Add to Default Gateway Group** ticked, then choose **Create Gateway**
+* Before you take live orders, add your live gateway, and add it to your default gateway group if you have one. Then open the Test Gateway and choose **Deactivate**
 
 There are no credentials to enter.
 
@@ -33,12 +43,6 @@ Use this gateway to rehearse the authentication flow before switching to a live 
 ## Test Transactions
 
 Transactions made on this gateway are flagged as test transactions. Filter them out of the transactions list with the **Is Test Transaction** filter. See [Payment Transactions](/docs/features/payments#payment-transactions).
-
-<Callout type="warn">
-
-Remove or deactivate the Test Gateway before taking live orders, so real checkouts are never routed to it.
-
-</Callout>
 
 ## Authorize & Capture
 
