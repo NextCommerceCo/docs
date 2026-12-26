@@ -38,12 +38,8 @@ We recommend [Cloudflare](https://www.cloudflare.com/plans/) for your domain nam
 
 ### Email Sending Domains
 
-View, edit, and **Add Email Sending Domains** in **Settings > Domains**.
+1. In **Settings > Domains**, choose **Add Email Sending Domain**.
+2. Choose **View** on the domain, then **Connect Domain** if it is shown. Otherwise, add the CNAME (DKIM) records to your DNS.
+3. Choose **Check DNS**. New records can take up to 12 hours to be recognized.
 
-<Callout type="warning">
-
-Every Email Sending Domain needs DKIM records in its DNS settings, to improve delivery and reduce the chance of your store's emails going to spam. Click **Actions > View** to see the CNAME records to add.
-
-</Callout>
-
-To verify the domain again, select **Check DNS**. New DNS records can take up to 12 hours to be recognized.
+Until the domain is verified, your store's emails send from a default NEXT address.
