@@ -8,24 +8,18 @@ NEXT Payments is the payment account built into Next Commerce. It is the only ga
 
 NEXT Payments is not added from the gateway list. It is created from your Next Commerce account.
 
-<Callout type="warn">
-
-If your store already takes orders, set a default gateway group before you apply. Without one, checkout can start using NEXT Payments on approval, in any currency your other gateways do not accept.
-
-In **Settings > Payments**, the default group has a **Default** badge in the **Gateway Groups** card. To set one, create a group with your current live gateways and set their weights. Check that they cover every combination of currency and payment method you accept, including each card type, then choose **Make Default**.
-
-</Callout>
-
 * From your [Next Commerce Account](https://accounts.nextcommerce.com/), choose **Payments**
 * Choose **Create New**
 * Complete the onboarding flow with your account setup details
 
 Once the account is approved, the gateway is added to your store's Payment Gateways automatically. There are no credentials to enter. It is not added to a gateway group.
 
+If your store has a default gateway group, your storefront checkout does not use NEXT Payments until you add it to that group. If your store has no default group, it uses the oldest active gateway that accepts the currency.
+
 Before you use it for live orders:
 
 * Check its currencies, card types, and payment flow.
-* Add it to your default gateway group and check the weights. If you have no default group, create one with every gateway you still want to use. Check that they cover every combination of currency and payment method you accept, including each card type, then choose **Make Default**. Your storefront checkout then chooses from the gateways in it.
+* If you have other gateways, add it to your default gateway group and check the weights. The default group has a **Default** badge in the **Gateway Groups** card in **Settings > Payments**. If you have no default group, create one with every gateway you still want to use. Check that they cover every combination of currency and payment method you accept, including each card type, then choose **Make Default**. Your storefront checkout then chooses from the gateways in it.
 * Check the **Payment Gateway Group** in each campaign's **Settings**. If a campaign should use NEXT Payments, add the gateway to that group too. This affects every campaign that uses the group.
 * If you added the [Test Gateway](/docs/features/payments/gateways/test-gateway), deactivate it.
 
