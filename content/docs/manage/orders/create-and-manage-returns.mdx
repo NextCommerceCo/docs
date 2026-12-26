@@ -4,38 +4,24 @@ description: "Create and manage customer return requests"
 ---
 ## Create a Return
 
-To set up a Return on an order, from the [Order Details](/docs/manage/orders/order-management#order-details-view) view select **Return.**
+On the [Order Details](/docs/manage/orders/order-management#order-details-view) view, select **Return**. Orders with items in **Fulfilled** status can be returned.
 
-<Callout type="info">
-
-Orders with items in **Fulfilled** status are eligible to be Returned.
-
-</Callout>
-
-Next, from the **Return Order** view, choose the items and quantity of items that will be returned.  Select a return reason to log the purpose of the return.  This return reason will be displayed on the [Order Timeline.](/docs/manage/orders/order-management#order-timeline)
+Choose the items and quantities to return, and select a return reason. The reason is shown on the [Order Timeline](/docs/manage/orders/order-management#order-timeline).
 
 ### Return Shipping Options
 
-Select your **Return Location** - this is where you will direct your customer to return their items.
+Select the **Return Location** your customer will send the items to. Only locations set to Accept Returns in [Fulfillment Settings](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations) are listed.
 
-<Callout type="info">
+Then choose a return shipping option:
 
-Fulfillment Locations that are configured to Accept Returns in the [Fulfillment Settings](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations) will be available to select when preparing a return.
+* **Customer Provides Return Label** - the customer arranges their own shipment to your fulfillment location.
+* **Merchant Provides Returns Label** - you upload a prepaid shipping label image or enter its URL, which is emailed to the customer. You can also update the label's Tracking Code and Carrier.
 
-</Callout>
-
-Next, choose from two options for return shipping:
-
-* **Customer Provides Return Label** - select this option if you require the customer to manage their own shipment back to your fulfillment location.
-* **Merchant Provides Returns Label** - if you will provide a prepaid shipping label to your customer, select this option.  You will have the option to upload a shipping label image file, or a URL, which will be emailed to your customer.  You may also update the Tracking Code and Carrier for the return shipping label.
-
-When you're finished configuring your return, review the **Return Summary** and choose **Create Return.**
+Review the **Return Summary** and choose **Create Return**.
 
 ### View & Manage Return Status
 
-Once your return has been set up, from the **Order Details** view, the order items will show as **Return In Progress** and a Return Number will be assigned to reference the pending return.
-
-The following options will be available to manage your return:
+On the **Order Details** view, the items show as **Return In Progress** with a Return Number. You can then:
 
 * **Refund** - process a refund when the items have been received.  If you use Shop Sync, see [Refund Items & Orders](/docs/manage/orders/refund-items-and-orders) first.
 * **Close** - mark the return as received without processing a refund.
@@ -43,12 +29,6 @@ The following options will be available to manage your return:
 
 ## Manage Returns
 
-To view a list of all returns, go to the **Orders - Returns** menu.
+To see all returns, go to the **Orders - Returns** menu. Search or filter the list by status, date, and more.
 
-Search or filter the list by return Status, date, and other metrics.
-
-<Callout type="info">
-
-You should view Open status Returns as a part of standard workflows, to ensure that requested Returns are being received and processed in a timely manner.
-
-</Callout>
+Check Open returns regularly so they are received and processed on time.

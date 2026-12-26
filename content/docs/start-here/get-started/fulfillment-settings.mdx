@@ -4,13 +4,13 @@ description: "Set up Shipping Methods, Prices, and Fulfillment Locations"
 ---
 ## Fulfillment Locations
 
-Navigate to **Settings > Fulfillment** to add or edit fulfillment locations in your store.  A Location is equivalent to a fulfillment provider's physical warehouse.
+Go to **Settings > Fulfillment** to add or edit fulfillment locations. Each location represents a physical warehouse.
 
 To add a location, choose **Add Location** and enter a name and address. New locations are **Manual**: NEXT does not send their orders to anyone, and your team ships them with **Fulfill Items** on the order.
 
 Open the location to manage its **Location Address** and **Destination Countries**.
 
-Set up **Allowed Destination Countries** to define which countries this Location can serve, and to give orders from those countries priority routing to this Location.  This field is the highest-priority input to [Location-Based Routing](/docs/features/fulfillment-guide/location-based-routing) — leaving it empty means the Location serves every country but isn't prioritized for any.  Note: the Location's name (e.g. "US Warehouse") has no effect on routing; only the Allowed Destinations list does.
+**Allowed Destination Countries** sets which countries the location can serve, and gives it priority for orders from them. It is the highest-priority input to [Location-Based Routing](/docs/features/fulfillment-guide/location-based-routing). If it is empty, the location serves every country but is not prioritized for any. The location's name has no effect on routing.
 
 For automated fulfillment by [Shipstation](/docs/apps/shipstation) or another supported integration, set up the corresponding **App**. ShipStation needs the location to exist first. Other apps add their own. Then check that **Processing By** shows the app for each location it ships from, and that no Manual location serves the same countries.
 
@@ -24,36 +24,30 @@ Physical-product stores need at least one fulfillment location and one shipping 
 
 ## Shipping Methods
 
-Offer multiple shipping methods, and set fees for each method in multiple currencies for your store's customers.
+Offer several shipping methods, each priced in the currencies you sell in.
 
 ### Set Up Shipping Methods
 
-Navigate to **Settings > Fulfillment > Add Shipping Method**.
+Go to **Settings > Fulfillment > Add Shipping Method** and enter:
 
-Configure the shipping method details:
-
-* **Name** - used for reference on the Dashboard and throughout the store, this value is also visible to customers in the storefront checkout flow.  Note, if your store supports multiple locales and languages, you can edit each name individually.
-* **Code** - used to reference this shipping method on the API.
-* **Description** - shows in the storefront checkout flow as a brief description of the shipping method.
+* **Name** - shown on the Dashboard and to customers at checkout. If your store supports multiple languages, you can edit the name for each.
+* **Code** - identifies this shipping method on the API.
+* **Description** - a brief description shown at checkout.
 * **Destination Countries** - the countries this shipping method can ship to.
-* **Delivery Time** - a delivery time estimate to be shown to customers in the store checkout flow.
+* **Delivery Time** - the delivery estimate shown at checkout.
 
 Shipping methods must cover the customer's destination country and have pricing in the order currency.
 
 <Callout type="info">
 
-For orders created on the [Admin API](https://developers.nextcommerce.com/docs/admin-api) a shipping method can be passed into the **`shipping_code`** parameter.  \
-\
-Alternatively, a custom shipping price may be passed on the API to override the shipping method's default price, using the **`shipping_price`** parameter.
+For orders created on the [Admin API](https://developers.nextcommerce.com/docs/admin-api), you can pass a shipping method in **`shipping_code`**, or override its default price with **`shipping_price`**.
 
 </Callout>
 
-Next, set up Pricing for your Shipping Method, by configuring the following:
+Next, set its pricing:
 
-* **Currency** - the currency that applies to the shipping method pricing
-* **Price Per Order** - used to set a shipping price for the entire order
-
-All stores use [single-page checkout](/docs/start-here/get-started/checkout-settings-and-policies#checkout-layout).
+* **Currency** - the currency this price applies to
+* **Price Per Order** - the shipping price for the entire order
 
 ### Check Shipping by Market
 
@@ -63,10 +57,8 @@ Place a [test order](/docs/manage/orders/test-orders) to check shipping availabi
 
 ### Fulfillment Settings
 
-Toggle whether orders should automatically be sent to your integrated Location.
+Choose whether orders are sent to your integrated location automatically.
 
-Optionally configure an **Automatic fulfillment processing delay** to allow orders to remain in **Confirmed** status for a set number of hours, before being transitioned to **Processing** status and sent to fulfillment locations.
+Optionally set an **Automatic fulfillment processing delay** to keep orders in **Confirmed** status for a number of hours before they move to **Processing** and are sent to fulfillment locations. This gives customers time to change or cancel an order.
 
-This setting is useful if your customers often wish to modify or cancel their orders, or update their address details, soon after placing them.
-
-Check out the Orders Guide for more information on order [Fulfillment Status Changes.](/docs/manage/orders/order-statuses#fulfillment-statuses)
+See [Fulfillment Status Changes](/docs/manage/orders/order-statuses#fulfillment-statuses).

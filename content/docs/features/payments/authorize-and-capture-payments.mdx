@@ -2,52 +2,36 @@
 title: "Authorize & Capture Payments"
 description: "Pre-authorize a customer's payment card and capture funds later, automatically on shipment or manually, to reduce fees, fraud, and chargeback risk."
 ---
-By default, bankcard payment transactions charge the customer immediately.  In other words, the full amount of the payment is "captured" at the time of the transaction.  As an alternative payment flow, Next Commerce allows merchants to pre-authorize a customer's payment card,  then capture the funds later -  either automatically, at the time the order ships, or manually.
+By default, bankcard payments charge the customer immediately. You can instead authorize the card at checkout and capture the funds later, either automatically when the order ships or manually.
 
 ## Understanding Credit Card Authorization
 
-Credit card issuers allow for a payment to be first authorized, which checks that the card is valid and has sufficient available funds to cover the payment amount, and reserves those funds for a later capture.  After the authorization, the merchant has a specific time period in which to capture the funds.  Once this authorization period elapses, the authorization expires and funds can no longer be captured.
-
-<Callout type="info">
-
-Next Commerce allows for an authorization period up to 7 days.
-
-</Callout>
+An authorization checks that the card is valid and has enough funds, and reserves the amount. You then have up to 7 days to capture it. After that, the authorization expires and the funds can no longer be captured.
 
 ### Advantages of Authorizing Customer Cards
 
-Standard bankcard transactions charge the customer's card the full amount of the purchase, and require a refund transaction to be processed to reverse the payment.  By contrast, an authorization is not a final settlement, and can be voided at any time during the authorization period - usually without incurring a separate transaction fee.
+A charge can only be reversed with a refund. An authorization can be voided at any time during the authorization period, usually without a separate transaction fee.
 
-Merchants may find it advantageous to first authorize payments, and then simply void any subsequent order cancellations, before capturing the balance.
-
-In this way, merchants can mitigate  transaction fees related to refunds, and reduce the risk of chargebacks or disputes stemming from billing inquiries.  This also provides a window where merchants can review orders for potential fraud, or otherwise assist in meeting regulatory requirements for specific case-uses related to order fulfillment.
+Voiding canceled orders before capture can reduce refund fees and the risk of chargebacks and disputes. Authorizing first also gives you time to review orders for fraud, and can help you meet regulatory requirements related to fulfillment.
 
 <Callout type="info">
 
-Merchants who rely on post-checkout upsell flows may find it useful to _authorize_ a set amount of funds at the time of checkout, then _capture_ a sum equal to the order total including all selected upsells.\
-\
-On the [Admin API](https://developers.nextcommerce.com/docs/admin-api), when creating an order or a payment, pass an **`authorize_value`** greater than the initial order value to allow for _capturing_ additional funds when upsells are added to an order.
+If you offer post-checkout upsells, you can _authorize_ more than the order value at checkout, then _capture_ the order total including upsells. On the [Admin API](https://developers.nextcommerce.com/docs/admin-api), pass an **`authorize_value`** greater than the initial order value when you create the order or payment.
 
 </Callout>
 
 ## Set Auth/Capture Payment Flow
 
-Next Commerce sets the payment flow at the Gateway level.  To configure a Gateway for an Auth / Capture flow, navigate first to **Settings > Payments > Gateways** and select a Payment Account or External Gateway.  Choose **Actions > Update** to open the gateway configuration view for your selected Gateway.
+The payment flow is set on each gateway. To add one, see [Payment Gateways](/docs/features/payments#payment-gateways).
 
-<Callout type="info">
-
-To set up a new gateway or payment account visit this [useful guide](/docs/features/payments#payment-gateways)
-
-</Callout>
-
-From this view, under **Payment Flow** choose **Auth/Capture.**
-
-**Auto Capture on Fulfillment** should be selected if you wish to Capture payments only when an order has been confirmed as shipped.  See [Fulfillment Statuses](/docs/manage/orders/order-statuses#fulfillment-statuses) for more details on order shipping events.
-
-Specify a value for **Delayed Capture Days** up to a maximum of 7 days.  If an authorized payment is not manually captured, it will be automatically captured at the end of this window.
+1. Go to **Settings > Payments > Gateways** and select a Payment Account or External Gateway.
+2. Choose **Actions > Update**.
+3. Under **Payment Flow**, choose **Auth/Capture**.
+4. To capture payments only when an order is confirmed as shipped, select **Auto Capture on Fulfillment**. See [Fulfillment Statuses](/docs/manage/orders/order-statuses#fulfillment-statuses).
+5. Set **Delayed Capture Days**, up to 7. A payment you have not captured by then is captured automatically.
 
 ### Manually Capture or Void Payments
 
-If you wish to manually capture an authorized payment within the authorization period, navigate to the [Order Details View](/docs/manage/orders/order-management#order-details-view) and choose **Capture Payments** on the Payment Summary card.
+To capture a payment within the authorization period, open the [Order Details View](/docs/manage/orders/order-management#order-details-view) and choose **Capture Payments** on the Payment Summary card.
 
-Alternatively, capture an authorized transaction on the [Transactions Detail View](/docs/features/payments#transactions-detail-view) by choosing **Actions > Capture**.  To Void an authorization, choose **Actions > Void.** Voiding does not stop the order from shipping.
+You can also open the transaction in the [Transactions Detail View](/docs/features/payments#transactions-detail-view) and choose **Actions > Capture**. To void an authorization, choose **Actions > Void**. Voiding does not stop the order from shipping.

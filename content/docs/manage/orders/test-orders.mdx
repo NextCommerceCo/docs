@@ -6,7 +6,7 @@ Use a test card to check your checkout, order confirmation and integrations with
 
 <Callout type="info">
 
-Developers - see the [Testing Guide](https://developers.nextcommerce.com/docs/admin-api/guides/testing-guide) to learn more about Test Orders, using the Test Gateway to simulate card Transactions, and associated concepts related to testing and validating your implementation.
+Developers: see the [Testing Guide](https://developers.nextcommerce.com/docs/admin-api/guides/testing-guide) to simulate card transactions with the Test Gateway and validate your implementation.
 
 </Callout>
 
@@ -18,7 +18,7 @@ Test orders are not sent for shipping automatically, but **Request Fulfillment**
 
 ## Create Test Orders
 
-To create a Test Order, use the following bankcard credentials to complete a checkout on your store.  These test credentials also work when creating test orders over the Admin API.
+To create a test order, use one of these cards at your store's checkout. They also work for test orders on the Admin API.
 
 | **Test Order Card**                                       | **Test Order Use Case** |
 | --------------------------------------------------------- | ----------------------- |
@@ -52,20 +52,20 @@ Deleting a test order does not cancel it at your fulfillment location, which cou
 
 ## Test Order Concepts
 
-Test orders differ from real orders in a variety of ways:
+Test orders:
 
-* Test orders are not included in orders, customers, and transactions reporting
-* Test orders are not automatically sent to [fulfillment locations](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations) for shipping.  However, manually [Requesting Fulfillment](/docs/manage/orders/order-management#force-fulfillment) on a test order _will_ post the order to the fulfillment location.
-* Test orders do not affect Inventory allocation counts
-* Test orders are excluded from Order List View exports
-* NEXT test cards skip the payment gateway. Use the [Test Gateway](/docs/features/payments/gateways/test-gateway) to test gateway responses.
+* are not included in orders, customers, and transactions reports
+* are not sent to [fulfillment locations](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations) unless you choose [Request Fulfillment](/docs/manage/orders/order-management#force-fulfillment)
+* do not affect Inventory allocation counts
+* are excluded from Order List View exports
+
+NEXT test cards skip the payment gateway. Use the [Test Gateway](/docs/features/payments/gateways/test-gateway) to test gateway responses.
 
 <Callout type="info">
 
-For stores that have the [Klaviyo](/docs/apps/klaviyo) or [Everflow](/docs/apps/everflow) Apps enabled, note that Test Orders _do not_ trigger server to server (S2S) postbacks by default.  \
-\
-Choose the "Enable S2S Postback for test orders" option in the Everflow App settings to fire postbacks on test orders.\
-\
-Choose the "Enable Sending Test Data to Klaviyo" option in the Klaviyo App settings to send test order data through to Klaviyo.
+Test orders do not trigger server-to-server (S2S) postbacks to the [Klaviyo](/docs/apps/klaviyo) or [Everflow](/docs/apps/everflow) Apps by default. To send them, turn on:
+
+* **Klaviyo App settings:** Enable Sending Test Data to Klaviyo
+* **Everflow App settings:** Enable S2S Postback for test orders
 
 </Callout>

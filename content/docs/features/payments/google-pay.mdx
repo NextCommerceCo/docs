@@ -2,9 +2,9 @@
 title: "Google Pay"
 description: "Offer Google Pay on your storefront checkout and over the API"
 ---
-Google Pay is supported as a payment method on the Next Commerce Storefront Checkout and over the **Admin API**.  Google Pay allows customers using Android or ChromeOS devices, or the Google Chrome browser, to securely and conveniently complete payments with a single tap.
+Offer Google Pay on the Storefront Checkout and over the **Admin API**. Customers on Android or ChromeOS devices, or in the Google Chrome browser, pay with a single tap.
 
-Google Pay is supported on the following gateways:
+Google Pay is supported on these gateways:
 
 | Gateway | Notes |
 | --- | --- |
@@ -23,63 +23,45 @@ Google Pay is supported on the following gateways:
 
 ## Google Pay Requirements
 
-<Callout type="info">
-
-Before creating a Google Pay account in NEXT merchants must set up a [Google Pay Business profile](https://pay.google.com/business/console).
-
-</Callout>
+Before you create a Google Pay account in NEXT, set up a [Google Pay Business profile](https://pay.google.com/business/console).
 
 ### Set up Google Pay Business Profile
 
-From your Google Pay Account, navigate to the **Business Profile** section.  From there, follow the steps to register your Business Identity and Business Information.
-
-Google will review your submission for Approval.
+In your Google Pay account, go to **Business Profile** and register your Business Identity and Business Information. Google reviews your submission.
 
 ### Set up Google Pay API
 
-Once your Business Profile is Approved, choose the **Google Pay API** menu and under **Integrate your Website** choose **Add Website.**
+Once your Business Profile is approved, choose the **Google Pay API** menu. Under **Integrate your Website**, choose **Add Website** and enter:
 
-Input the following fields:
+* Your website - the URL of your store's [Primary Domain](/docs/start-here/get-started/link-domains#domains)
+* Google API Integration Type - **Gateway**
+* Screenshots of your buyflow - screenshots of your storefront cart and checkout
 
-* Your website - input the website URL corresponding to your store's [Primary Domain](/docs/start-here/get-started/link-domains#domains)
-* Google API Integration Type - choose **Gateway**
-* Screenshots of your buyflow - upload screen shots from your storefront cart and checkout flow to validate with Google.
-
-Once all fields are filled, choose **Submit for approval**
+Then choose **Submit for approval**.
 
 <Callout type="info">
 
-Google Pay must Approve your domain before you send live payment traffic.
+Google must approve your domain before you send live payment traffic.
 
 </Callout>
 
 ## Create Google Pay Account
 
-Once you have registered with Google Pay, your merchant name in the top navigation bar will show your Google Pay Merchant ID.
+Once you have registered with Google Pay, your Merchant ID shows with your merchant name in Google Pay's top navigation bar.
 
-You can link your Google Pay account to NEXT by going to **Settings > Payments > Google Pay** and selecting **Create Google Pay Account.**
-
-Under Google Pay Account Details, enter the following values:
+In NEXT, go to **Settings > Payments > Google Pay** and select **Create Google Pay Account**. Enter these values, then select **Create**:
 
 * Merchant ID
 * Merchant Name
 * Country
 
-Select **Create**
-
 ### Add Google Pay to a Gateway
 
-Now that you've created and configured your Google Pay account, you can associate it to an existing supported Gateway account.
-
-* From the **Settings > Payments** view, choose a gateway ID
-* On the Gateway Detail view, under **Google Pay,** associate your Google Pay profile to the gateway, then **Update Gateway.**
+* In **Settings > Payments**, choose the ID of a supported gateway
+* Under **Google Pay**, choose your Google Pay profile, then **Update Gateway**
 
 To offer Google Pay in existing campaigns, open each campaign's **Settings** in [Campaigns App](/docs/apps/campaigns-app). Check that **Payment Gateway Group** includes this gateway, then add **Google Pay** under **Payment Methods**, **Express Payment Methods**, or both.
 
 ### Use Google Pay on External Funnels (API)
 
-<Callout type="info">
-
-See our [Developer Documentation](https://developers.nextcommerce.com/docs/admin-api/guides/google-pay) for instructions on implementing Google Pay on the Admin API or Campaigns API.
-
-</Callout>
+See the [Developer Documentation](https://developers.nextcommerce.com/docs/admin-api/guides/google-pay) to use Google Pay on the Admin API or Campaigns API.

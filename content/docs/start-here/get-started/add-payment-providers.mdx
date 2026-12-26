@@ -2,7 +2,7 @@
 title: "Add Payment Providers"
 description: "Set up payment gateways, gateway groups, and more"
 ---
-Before your store is ready to take live orders, you'll need to set up payment processing accounts.
+Set up payment processing before your store takes live orders.
 
 <Callout type="success" title="Preparing to Go Live?">
 
@@ -16,53 +16,48 @@ NEXT Payments is not in the **Add Gateway** list. See [NEXT Payments setup](/doc
 
 To add any other gateway, go to **Settings > Payments** and choose **Add Gateway**.
 
-On the following page, select the desired gateway integration and add your gateway specific access credentials to integrate the Gateway to the store.  Note that the required fields for specific gateway integrations may vary.
+Select the gateway and enter its access credentials. The required fields vary by gateway.
 
-Once a Gateway has been added to your store, you can specify
+Once the gateway is added, you can set:
 
 * Supported Currencies
 * Accepted Card Types
 * Payment Flow (Charge, or [Authorize & Capture](/docs/features/payments/authorize-and-capture-payments))
-* Set a [3DS Mode](/docs/features/payments/3ds2-payments#3ds-mode) (optional), and assign a [3DS Merchant Profile](/docs/features/payments/3ds2-payments#3ds2-merchant-profiles) to the gateway
-* Connect an [Apple Pay](/docs/features/payments/apple-pay) profile (optional)
-* Connect a [Google Pay](/docs/features/payments/google-pay) profile (optional)
-* Enable [Alternative Payment Methods](/docs/features/payments/stripe-apms), including Affirm, Klarna, TWINT, Swish, Stripe Link, iDEAL, Bancontact, and other European bank payments (optional)
+* [3DS Mode](/docs/features/payments/3ds2-payments#3ds-mode) and [3DS Merchant Profile](/docs/features/payments/3ds2-payments#3ds2-merchant-profiles) (optional)
+* [Apple Pay](/docs/features/payments/apple-pay) profile (optional)
+* [Google Pay](/docs/features/payments/google-pay) profile (optional)
+* [Alternative Payment Methods](/docs/features/payments/stripe-apms), including Affirm, Klarna, TWINT, Swish, Stripe Link, iDEAL, Bancontact, and other European bank payments (optional)
 
 [Shop Pay](/docs/features/payments/shop-pay) isn't connected to a gateway. Set it up separately under **Settings > Payments > Shop Pay** (optional).
 
 <Callout type="info">
 
-Some NEXT Payments methods must be enabled on the NEXT Payments account before they can be enabled on the store gateway. If the payment methods table shows an account-level warning, use its shortcut to open your NEXT Payments account, complete that step, then return to the gateway settings.
+Some NEXT Payments methods must be enabled on the NEXT Payments account first. If the payment methods table shows an account-level warning, use its shortcut to open the account, complete that step, then return to the gateway settings.
 
 </Callout>
 
 <Callout type="info">
 
-The **Default Gateway** for a given currency will be automatically selected on the storefront checkout, or for orders made over the API, for transactions in that currency.
+The **Default Gateway** for a currency is used for storefront checkout and API orders in that currency.
 
-\
 To use multiple gateways on the storefront checkout, [create a Gateway Group](#create-gateway-groups) and [make it the default](#general-payment-settings).
 
 </Callout>
 
 ## Create Gateway Groups
 
-Stores with multiple bankcard gateways can use Gateway Groups to a single group, and define a weighting to each gateway to prioritize the distribution of transactions.
+A gateway group splits transactions across several bankcard gateways by the weight you give each one.
 
-To create a Gateway Group, navigate to **Settings > Payments** and choose **Add Gateway Group**.
+Go to **Settings > Payments** and choose **Add Gateway Group**. Assign one or more gateways and give each a weight. A higher weight receives a larger share of transactions.
 
-Next, assign one or more existing gateways to the group, and choose a weight to assign the proportion of transactions that should be directed to each, with the higher weighted gateway receiving the higher proportion of transactions.
-
-For example, Gateway A will receive twice as many transaction attempts as Gateway B:
+For example, Gateway A receives twice as many transaction attempts as Gateway B:
 
 * Gateway A = 50
 * Gateway B = 25
 
 <Callout type="info">
 
-Transactions pointed at a Gateway Group will select from the gateways, based first on the availability for the given card type and currency, then on the weighting assigned to the eligible gateways.
-
-This rule prevents a gateway that does not support a given card type or currency from being selected to process a transaction.
+NEXT first rules out gateways that do not support the card type or currency, then picks from the rest by weight.
 
 </Callout>
 
@@ -70,12 +65,12 @@ This rule prevents a gateway that does not support a given card type or currency
 
 * Set the default Gateway Group for your storefront by choosing **Make Default** on it in the **Gateway Groups** card. First check that it covers every combination of currency, payment method, and card type you accept, and does not include the Test Gateway.  Assigning a Gateway Group will override any previously configured "Default" gateway for each currency.
 * Enable **Throttle Attempts for Declining Bankcards** to allow three failed attempts per card within ten minutes. Further attempts with that card are blocked until the window passes.
-* Set **Disputes Handling** actions at this step, such as automating the adding of customers with payment disputes to [Block Lists](/docs/features/payments/block-lists), Cancelling Orders, and Canceling Subscriptions.
-* Set the **Subscription Cancel Reason** to assign to subscriptions that fail automatically due to failed recurring payments. Configure the rest of your subscription settings before launch if you sell subscriptions.
+* Set **Disputes Handling** actions to run automatically when a payment is disputed, such as adding the customer to [Block Lists](/docs/features/payments/block-lists), canceling orders, and canceling subscriptions.
+* Set the **Subscription Cancel Reason** for subscriptions that fail because of failed recurring payments. If you sell subscriptions, configure your other subscription settings before launch.
 
 ## PayPal & Apps
 
-To accept [PayPal](/docs/features/payments/paypal) or add other Payment Apps to your store, check out the Payments Guide
+To accept [PayPal](/docs/features/payments/paypal) or add other Payment Apps, see the Payments Guide.
 
 <Cards>
   <Card title="Payments Guide" description="Set up and manage Gateways, Payment Apps, and more" href="/docs/features/payments" />

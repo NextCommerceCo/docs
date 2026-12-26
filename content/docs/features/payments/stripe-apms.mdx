@@ -2,8 +2,7 @@
 title: "Alternative Payment Methods"
 description: "Offer Buy Now Pay Later, bank payments, and wallet methods alongside card payments"
 ---
-
-Next Commerce supports a range of alternative payment methods (APMs) beyond traditional bankcards, including Buy Now Pay Later (BNPL), bank payments, and digital wallets. These methods are available on the storefront checkout, and many are also available for custom checkouts via the Admin API.
+Next Commerce supports alternative payment methods (APMs) on the storefront checkout, including Buy Now Pay Later (BNPL), bank payments, and digital wallets. Many are also available for custom checkouts on the Admin API.
 
 Availability depends on the payment gateway connected to your store.
 
@@ -24,134 +23,87 @@ Stripe methods below require a Stripe account added through **Connect with Strip
 | Bancontact | Belgium | Yes | Yes |
 | SEPA Direct Debit | Eurozone | No | Yes |
 
-<Callout type="info">
+## Enable a Method
 
-For methods offered through NEXT Payments, enable the method in your NEXT Payments account first. After it is available on the account, go to **Settings > Payments**, select the NEXT Payments gateway, and enable it for the store.
+**NEXT Payments:** Add the method in your [NEXT Payments account](https://accounts.nextcommerce.com/) first. Some methods need approval. Once it is available, go to **Settings > Payments** in your store, select the NEXT Payments gateway, and enable the method from the **Alternative Payment Methods** card.
+
+**Stripe:** Go to **Settings > Payments**, select the Stripe gateway, and enable the method from the **Alternative Payment Methods** card.
 
 To offer a method in existing campaigns, open each campaign's **Settings** in [Campaigns App](/docs/apps/campaigns-app). Check that **Payment Gateway Group** includes this gateway, then add the method under **Payment Methods**.
+
+<Callout type="info">
+
+Availability and onboarding requirements vary by region and account. Review the requirements in your payment account before you enable a method.
 
 </Callout>
 
 ## Buy Now, Pay Later
 
-BNPL methods let customers split purchases into installments at checkout, increasing conversion rates and average order values.
+BNPL methods let customers pay in installments.
 
 ### Affirm
 
-**Affirm** enables customers to pay over time with transparent, simple financing — no hidden fees or compounding interest. Affirm is available to merchants processing via **NEXT Payments** or **Stripe**.
+**Affirm** is available through **NEXT Payments** and **Stripe**.
 
 - Available in the **United States** and **Canada**
-- Supports one-time purchases only — does not support recurring subscriptions or post-checkout upsells
-- Customers choose from pay-in-4 (bi-weekly), monthly installments (3-36 months), or pay-in-full
-- Merchant receives full payment upfront — Affirm handles collections and risk
-- Minimum and maximum order amounts apply — consult Affirm's merchant documentation for current limits
-
-To enable Affirm via NEXT Payments, first log in to your [NEXT Payments account](https://accounts.nextcommerce.com/) and apply to add Affirm as a payment method. Once approved, navigate to **Settings > Payments** in your store, select your NEXT Payments gateway, and enable **Affirm** from the **Alternative Payment Methods** card.
-
-For Stripe, go to **Settings > Payments**, select the Stripe gateway, and enable **Affirm**.
-
-<Callout type="info">
-
-On Stripe, Affirm accepts **USD** for customers in the United States and **CAD** for customers in Canada, with a minimum order of **50.00** in either currency.
-
-</Callout>
+- Supports one-time purchases only, not recurring subscriptions or post-checkout upsells
+- Customers choose pay-in-4 (bi-weekly), monthly installments (3-36 months), or pay-in-full
+- You receive full payment upfront, and Affirm handles collections and risk
+- Minimum and maximum order amounts apply. See Affirm's merchant documentation for current limits
+- On Stripe, Affirm accepts **USD** for customers in the United States and **CAD** for customers in Canada, with a minimum order of **50.00** in either currency
 
 ### Klarna
 
-**Klarna** offers flexible payment options including Pay in 4, financing, and Pay Now (direct bank payment). Klarna is available to merchants processing via **NEXT Payments** or **Stripe**.
+**Klarna** is available through **NEXT Payments** and **Stripe**.
 
 - Available in **19+ markets** across North America, Europe, and Oceania
-- Supports Pay in 4 (interest-free installments), financing (6-36 months), and Pay Now
-- Supports **recurring subscriptions** — Klarna tokenizes the payment method for future charges
-- Supports **post-checkout upsells** — additional items can be charged to the same Klarna session
-- Merchant receives full payment upfront — Klarna handles collections and risk
-
-To enable Klarna via NEXT Payments, first log in to your [NEXT Payments account](https://accounts.nextcommerce.com/) and apply to add Klarna as a payment method. Once approved, navigate to **Settings > Payments** in your store, select your gateway, and enable **Klarna** from the **Alternative Payment Methods** card.
-
-<Callout type="info">
-
-Klarna availability and payment options vary by market. Consult [Klarna's country availability](https://www.klarna.com/international/) for details on which options are available in each region.
-
-</Callout>
+- Customers choose Pay in 4 (interest-free installments), financing (6-36 months), or Pay Now (direct bank payment). Options vary by market. See [Klarna's country availability](https://www.klarna.com/international/)
+- Supports **recurring subscriptions** and **post-checkout upsells**
+- You receive full payment upfront, and Klarna handles collections and risk
 
 ## Digital Wallets
 
+For [Apple Pay](/docs/features/payments/apple-pay) and [Google Pay](/docs/features/payments/google-pay), see their own setup guides.
+
 ### TWINT
 
-**TWINT** is a Swiss mobile wallet that lets customers pay from their TWINT app at checkout. TWINT is available exclusively to merchants processing via **NEXT Payments**.
+**TWINT** is a Swiss mobile wallet, available only through **NEXT Payments**.
 
 - Available for eligible merchants selling to customers in **Switzerland**
-- Works as a redirect-based wallet payment during checkout
-- Supports one-time purchases and recurring purchases
-- Supports one-click upsells after checkout
-- Merchant receives payment through the connected NEXT Payments account
-
-To enable TWINT, first log in to your [NEXT Payments account](https://accounts.nextcommerce.com/) and apply to add TWINT as a payment method. Once approved, navigate to **Settings > Payments** in your store, select your NEXT Payments gateway, and enable **TWINT** from the **Alternative Payment Methods** card.
-
-<Callout type="info">
-
-TWINT is a **NEXT Payments exclusive** payment method. It is not available through Stripe gateways.
-
-</Callout>
+- Redirects customers to pay during checkout
+- Supports one-time purchases, recurring purchases, and one-click upsells after checkout
 
 ### Swish
 
-**Swish** is a local payment method for customers in Sweden. It is available to merchants processing through **NEXT Payments**.
-
-- Intended for merchants selling to customers in **Sweden**
-- Uses the connected NEXT Payments account
-- Appears as an alternative payment method at checkout once enabled
-
-Enable Swish in your NEXT Payments account first. Once it is available, go to **Settings > Payments**, select your NEXT Payments gateway, and enable **Swish** from the **Alternative Payment Methods** card.
+**Swish** is a payment method for customers in **Sweden**, available only through **NEXT Payments**.
 
 ### Stripe Link
 
-**Stripe Link** saves and autofills customer payment and shipping details across Stripe-powered checkouts, reducing friction and accelerating checkout.
-
-- Available to merchants using **Stripe** as their gateway
-- Customers save payment details once, then check out with one click on any Link-enabled site
-- Supports card payments saved to the customer's Link account
-- Available in all Stripe-supported markets
-
-To enable Link, navigate to **Settings > Payments**, select your Stripe gateway, and enable **Link** from the **Alternative Payment Methods** card.
-
-For [Apple Pay](/docs/features/payments/apple-pay) and [Google Pay](/docs/features/payments/google-pay), see their dedicated setup guides.
+**Stripe Link** saves customers' payment and shipping details and fills them in on any Link-enabled site. It is available through **Stripe** in all Stripe-supported markets, for card payments saved to the customer's Link account.
 
 ## European Bank Payments
 
 ### iDEAL
 
-**iDEAL** is a bank redirect payment method for customers in the Netherlands. It is available through **NEXT Payments** and **Stripe**.
-
-To enable iDEAL through NEXT Payments, add it to your NEXT Payments account first. Once it is available, go to **Settings > Payments**, select the NEXT Payments gateway, and enable **iDEAL** from the **Alternative Payment Methods** card.
-
-For Stripe, go to **Settings > Payments**, select the Stripe gateway, and enable **iDEAL**.
+**iDEAL** is a bank redirect payment method for customers in the Netherlands, available through **NEXT Payments** and **Stripe**.
 
 ### Bancontact
 
-**Bancontact** is a bank redirect payment method for customers in Belgium. It is available through **NEXT Payments** and **Stripe**.
-
-To enable Bancontact through NEXT Payments, add it to your NEXT Payments account first. Once it is available, go to **Settings > Payments**, select the NEXT Payments gateway, and enable **Bancontact** from the **Alternative Payment Methods** card.
-
-For Stripe, go to **Settings > Payments**, select the Stripe gateway, and enable **Bancontact**.
+**Bancontact** is a bank redirect payment method for customers in Belgium, available through **NEXT Payments** and **Stripe**.
 
 ### SEPA Direct Debit
 
-SEPA Direct Debit is available through Stripe for Eurozone customers. Go to **Settings > Payments**, select the Stripe gateway, and enable it from the **Alternative Payment Methods** card.
-
-Giropay and standalone Sofort are no longer available through Stripe. See Stripe's notices for [Giropay](https://support.stripe.com/questions/availability-of-giropay-june-2024-update) and [Sofort](https://support.stripe.com/questions/sofort-is-being-consolidated-into-klarna-and-discontinued-as-a-standalone-payment-method).
+**SEPA Direct Debit** is available through **Stripe** for Eurozone customers.
 
 <Callout type="info">
 
-Payment-method availability and onboarding requirements vary by region and account. Review the requirements shown in your payment account before enabling a method on the store.
+Giropay and standalone Sofort are no longer available through Stripe. See Stripe's notices for [Giropay](https://support.stripe.com/questions/availability-of-giropay-june-2024-update) and [Sofort](https://support.stripe.com/questions/sofort-is-being-consolidated-into-klarna-and-discontinued-as-a-standalone-payment-method).
 
 </Callout>
 
 ## Custom Checkout (Admin API)
 
-Many alternative payment methods listed above are available on the Admin API for custom campaign checkouts, not just the storefront.
-
-For implementation details, start with the [External Checkout Flow](https://developers.nextcommerce.com/docs/admin-api/guides/external-checkout), then use the payment-method guides where available:
+Many of these methods are also available on custom checkouts through the Admin API. Start with the [External Checkout Flow](https://developers.nextcommerce.com/docs/admin-api/guides/external-checkout), then use the method's guide:
 
 - [Affirm](https://developers.nextcommerce.com/docs/admin-api/guides/affirm)
 - [Klarna](https://developers.nextcommerce.com/docs/admin-api/guides/klarna)

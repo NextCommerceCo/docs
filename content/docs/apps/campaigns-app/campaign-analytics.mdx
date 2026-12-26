@@ -6,39 +6,37 @@ To set up Campaign Analytics on a custom funnel, open the campaign, select **Dev
 
 <Callout type="info">
 
-Copy the script shown under **Session Tracking** to every page of your funnel to enable session tracking in Campaigns App.
-
-Campaigns using the [Campaign Cart JS SDK](https://developers.nextcommerce.com/docs/campaigns/cart-system) will automatically include Analytics on connected pages.
+Copy the script under **Session Tracking** to every page of your funnel. Campaigns using the [Campaign Cart JS SDK](https://developers.nextcommerce.com/docs/campaigns/cart-system) include Analytics on connected pages automatically.
 
 </Callout>
 
 ## Core Analytics
 
-Campaign Analytics tracks the following top key metrics, filterable by date range:
+Campaign Analytics shows these metrics, filterable by date range:
 
-* **Active Visitors** - current active users on-page
-* **New Sessions** - total number of unique user sessions on the campaign during the date range
-* **Unique Visitors** - number of unique visits to a page during the date range
-* **Carts Created** - the number of carts created by user activity on your page via the [Campaigns API](https://developers.nextcommerce.com/docs/campaigns/api). In the context of custom funnels, a Cart is a collection of the unique customer's name, email address, and the contents of their shopping session - products, quantity, price.
-* **Sales** - total revenue generated, including post-checkout upsell revenue
+* **Active Visitors** - users on the page now
+* **New Sessions** - unique user sessions on the campaign
+* **Unique Visitors** - unique visits to a page
+* **Carts Created** - carts created on your page through the [Campaigns API](https://developers.nextcommerce.com/docs/campaigns/api). A cart holds the customer's name, email address, and the products, quantities, and prices in their shopping session.
+* **Sales** - total revenue, including post-checkout upsells
 * **Conversion Rate** - orders divided by new sessions
-* **AOV** - average order value, derived by dividing total sales by the number of orders
+* **AOV** - average order value: total sales divided by the number of orders
 
-Use the metric switcher on trend charts to toggle between KPIs such as sales, conversion rate, and AOV without leaving the page.
+Use the metric switcher on trend charts to change between KPIs such as sales, conversion rate, and AOV.
 
 ## Events by Page
 
-Every URL that users have visited in your funnel is reflected in this list, with the following events broken down along with percentages to show rates by page, such as checkout conversion or upsell accept rate.
+Lists every URL visited in your funnel, with these events and their percentage rates, such as checkout conversion or upsell accept rate.
 
-* **Unique Visitors -** number of unique visits to a page during the date range
+* **Unique Visitors** - unique visits to the page during the date range
 * **Carts**
 * **Orders**
 * **Upsells**
-* **Sales** - displays a total revenue value from the orders or upsell orders.
+* **Sales** - total revenue from the orders or upsell orders
 
 ## Performance by Device & Browser
 
-View at a glance your traffic patterns and performance by device type and browser.  Conversion rates are shown by percentage to help identify areas for optimization.
+Shows traffic and conversion rates by device type and browser.
 
 ## Analytics Provider Data
 
@@ -50,13 +48,13 @@ Campaign analytics events include the following campaign identifiers across supp
 * `campaign_language`
 * `campaign_session_id`
 
-These fields make it possible to segment events by campaign and join provider data back to Campaigns App sessions and order attribution. Cart and checkout events also include applied coupon and discount amounts when those values are available.
+Use them to segment events by campaign and to join provider data to Campaigns App sessions and order attribution. Cart and checkout events also include applied coupon and discount amounts when available.
 
 The Campaigns Cart SDK's RudderStack integration follows RudderStack's ecommerce event conventions and includes product details plus session-based `cart_id` and `checkout_id` values. See the [Campaign analytics developer guides](https://developers.nextcommerce.com/docs/campaigns/analytics) for provider setup and event details.
 
 ## Debug Analytics Delivery
 
-Append `?debugger=true` to a campaign page URL to open the in-page analytics debug panel and review the event timeline and delivery status for each configured provider. The panel distinguishes failed sends from successful delivery.
+Append `?debugger=true` to a campaign page URL to open the analytics debug panel. It shows the event timeline and each configured provider's delivery status, including failed sends.
 
 The Campaigns Cart SDK also reports setup warnings when:
 
@@ -64,4 +62,4 @@ The Campaigns Cart SDK also reports setup warnings when:
 * an analytics provider is missing a required setting
 * a provider's script does not load
 
-Use the named warning to correct the campaign configuration, then send a test event and confirm that the provider reports a successful delivery.
+Fix the problem named in the warning, then send a test event and confirm that the provider reports a successful delivery.

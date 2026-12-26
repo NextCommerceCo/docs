@@ -2,78 +2,63 @@
 title: "Support Guide"
 description: "Manage your brand's customer service with built-in support tools"
 ---
-Next Commerce features a suite of integrated customer support tools to streamline and automate common service scenarios, and provide comprehensive analytics related to support interactions.
+Use NEXT's built-in support tools to answer customers, automate common tasks, and report on support activity.
 
 <Callout type="info">
 
-Configure your store's [Support Settings](/docs/start-here/get-started/support-and-notifications) to leverage support features
+Configure your store's [Support Settings](/docs/start-here/get-started/support-and-notifications#support-settings) first.
 
 </Callout>
 
-Storefront Support Articles and Categories are managed under **Storefront > Articles**.  See the [Support Articles guide](/docs/build-a-store/storefront/support-content) for the direct dashboard location and content settings.
+Storefront Support Articles and Categories are managed under **Storefront > Articles**. See the [Support Articles guide](/docs/build-a-store/storefront/support-content).
 
 ## Ticket Center
 
-NEXT features a fully-integrated Support Ticket system to streamline your customer service operations and keep your customer communications organized.
+Go to **Support > Tickets** to see all tickets. Search by ticket ID, subject, or the requester's email, or click **Advanced** for more filters.
 
-Navigate to **Support > Tickets** to see a list of all tickets.  Narrow down the list of tickets by searching by ticket ID, subject, or the requester's email.  Click **Advanced** to filter the tickets list by additional metrics.
+To update multiple tickets at once, select them in the list and choose **Update**.
 
-To edit multiple tickets at once, select one or more tickets from the Tickets List view, choose **Update,** and apply updates in bulk to all of the selected tickets.
-
-View all the tickets currently assigned to you under the **Support > Tickets > Inbox** tab.  Using the tickets menu, you can also view all tickets in various statuses: **Unassigned, Unsolved, Solved.**
+The **Inbox** tab shows tickets assigned to you. You can also view **Unassigned**, **Unsolved**, and **Solved** tickets.
 
 ### Creating Support Tickets
 
-Customers of your store can create support tickets in two ways:
+Customers can create support tickets in two ways:
 
-1. Via their storefront **Customer Account**, they can submit a Support request, which will create a support ticket linked to the customer.
-2. Via your store's inbound **Support Email** address, they can email a request.  Inbound emails from a customer's email on record will automatically create a support ticket linked to that customer.
+1. From their storefront **Customer Account**, by submitting a Support request.
+2. By email to your store's inbound **Support Email** address. The ticket is linked to the customer when the email comes from their address on record.
 
-To create a new ticket from the Dashboard, go to **Support > Tickets** and choose **New Ticket.** To associate the Ticket to an existing customer, choose the customer's email address in the **Requester** field (required).
+To create a ticket yourself, go to **Support > Tickets**, choose **New Ticket**, and choose the customer's email address in the **Requester** field (required).
 
-Alternatively, from the [Order Details View](/docs/manage/orders/order-management#order-actions), you can select from **Actions** menu and choose to **Create Ticket**.  The Customer and Order details will automatically populate into the new ticket.
+You can also choose **More Actions > Create Ticket** on the [Order Details View](/docs/manage/orders/order-management#order-actions). The customer and order details fill in automatically.
 
 ### Managing Tickets
 
-Choose any ticket from the Tickets list, or from the Inbox, to open the Ticket view.
+Choose a ticket from the Tickets list or your Inbox to open it. You can:
 
-<Callout type="info">
-
-You may optionally select to apply a [Macro](/docs/manage/support#support-ticket-macros) to automate your ticket response based on pre-set macro templates
-
-</Callout>
-
-From the Ticket view you can perform the following actions:
-
-* View **Customer Info** - this links to the customer associated to the support inquiry.  This is also called the **Requester.**
-* Assign the ticket to a user **Group**, an **Assignee,** and associate the ticket to a specific Order.
-* Associate Product(s) to the Ticket
-* Select a **Ticket Type** to associate the ticket to your predefined list of dispositions.
-* Assign a Priority to the ticket.
-* Responding to the ticket with a **Public Reply** will automatically email to the customer your response.  Create an **Internal Note** to comment on the ticket and keep the response visible only to internal staff and not the customer.  You may attach files to ticket updates.
-* Submit your updates to the ticket and update the status:
-  * Open
-  * Pending
-  * Solved
+* Apply a [Macro](/docs/manage/support#support-ticket-macros) to fill in a preset response.
+* View **Customer Info** for the customer who made the request, also called the **Requester**.
+* Assign a user **Group** and an **Assignee**, and link the ticket to an order.
+* Link products to the ticket.
+* Select a **Ticket Type** and a priority.
+* Send a **Public Reply**, which is emailed to the customer, or add an **Internal Note**, which only staff can see. You can attach files to either.
+* Submit your updates and set the status: Open, Pending, or Solved.
 
 ## Support Ticket Macros
 
-To set up Macros for use in automating your most common Ticket responses and tasks, go to **Support > Macros**.
+Macros automate your most common ticket responses and tasks. Go to **Support > Macros** and select **Add Macro**.
 
-Select **Add Macro** to create a new support macro.  Under Macro Settings assign a Name to the macro, which will appear in the Ticket view's Macro drop-down list.  Defining a Display Order controls the order in which Macros are displayed in the drop-down list.
-
-You can optionally restrict the Availability of Macros to a defined [User Permissions Group](/docs/start-here/get-started/invite-team-members#permissions), to allow for multi-tiered customer support strategies.
+Enter a Name, which appears in the ticket's Macro drop-down list, and a Display Order, which sets its position there. You can limit the macro's Availability to a [User Permissions Group](/docs/start-here/get-started/invite-team-members#permissions).
 
 ### Add Actions to a Macro
 
-Choose from the following automated actions
+A macro can set:
 
-* **Comment Mode** - preselect a ticket's comment mode, either Public or Internal, to be automatically selected upon the use of the macro.
-* **Comment** - add custom text to prefill in the ticket response upon the use of the macro.  This content allows for the use of replacement variables (listed below) to be used to personalize the automated ticket response to the specific customer.
-* **Priority** - set a ticket's priority upon applying the macro.
-* **Status** - update the ticket's status automatically upon applying the macro.
-* **Type** - set or update the Ticket Type of the ticket when applying the macro.
-* **Set / Add / Remove Tags** - add, update, or remove Tags upon a ticket.  Tags are custom metadata text that you can create and use to track dispositions, user actions, or other custom business scenarios.  Tags applied to Support Tickets are aggregated for reporting in the Support Tickets by Tag report.
+* **Comment Mode** - Public or Internal.
+* **Comment** - text to prefill in the response. Use the variables below to personalize it.
+* **Priority** - the ticket's priority.
+* **Status** - the ticket's status.
+* **Type** - the Ticket Type.
+* **Set / Add / Remove Tags** - Tags are custom text for tracking dispositions, user actions, or other scenarios. See results by tag in the [Support by Tag](/docs/analytics/support-ticket-reports#support-by-tag) report.
 
 | Variable                          | Detail                         |
 | --------------------------------- | ------------------------------ |
@@ -91,17 +76,17 @@ Choose from the following automated actions
 
 <Callout type="info">
 
-Note that **Requester** is equivalent to the Customer who is making the support inquiry.  Most often, customer service macros will make use of the Requester replacement variables to personalize responses to customers.
+**Requester** is the customer making the support inquiry.
 
 </Callout>
 
 ## Support APIs
 
-The Support Ticket system can optionally be driven by external applications or custom integrations.  See [Support Ticket APIs](https://developers.nextcommerce.com/docs/admin-api/reference/support/ticketsList) for more information.
+You can also manage support tickets from external applications or custom integrations. See [Support Ticket APIs](https://developers.nextcommerce.com/docs/admin-api/reference/support/ticketsList).
 
 ## Support Reports
 
-Once you're up and running with your store's Support features, you can explore reporting relating to all support interactions, user actions, and support types, via support reports
+Reports cover support interactions, user actions, and ticket types:
 
 <Cards>
   <Card title="Support Ticket Reports" description="Evaluate your customer service and Support Ticket processes" href="/docs/analytics/support-ticket-reports" />
