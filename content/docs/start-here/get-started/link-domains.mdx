@@ -26,18 +26,17 @@ The Primary Domain is used for [Checkout Links](/docs/manage/customers/checkout-
 
 Pointing a domain to NEXT replaces any website it already shows. To keep that site, use an unused subdomain, such as `shop.yourbrand.com`.
 
-Do not change your existing email (MX) records. If an MX record points to your root domain, directly or through another name, changing the root domain's A record can stop your email. Use a subdomain instead.
+Leave your email (MX) records unchanged. If one points to your root domain, changing the A record can stop your email, so use a subdomain instead.
 
 </Callout>
 
 Next Commerce strongly recommends [Cloudflare](https://www.cloudflare.com/plans/) for your domain names.  Cloudflare's Free account includes management tools to simplify your store setup, security, and administration.
 
 1. In **Settings > Domains**, choose **Add Domain** and enter the domain, without `https://` or `www.`. Your first domain becomes the Primary Domain immediately, so connect it before you share store links.
-2. On the domain's page, choose **Connect Domain** if it is shown, and check what it will change before you approve it. Otherwise, copy the record under **Manual DNS Setup** to your DNS provider.
-   * A subdomain such as `shop.yourbrand.com` uses a CNAME record to `dns.29next.store`.
-   * A root domain such as `yourbrand.com` uses an A record. Copy its value from this screen. Also add a CNAME record for `www` to `dns.29next.store`, or `www.yourbrand.com` will not open your store.
-3. Choose **Check DNS**. DNS changes can take time. The domain is ready when **Connected** shows **Yes** in the domain list.
-4. If you have more than one domain, choose **Make Primary** on the one your checkout links should use, once it is connected.
+2. On the domain's page, choose **Connect Domain** if it is shown. Otherwise, copy the record under **Manual DNS Setup** to your DNS provider: a CNAME to `dns.29next.store` for a subdomain, or an A record for a root domain such as `yourbrand.com`.
+3. For a root domain, also add a CNAME record for `www` to `dns.29next.store`, or `www.yourbrand.com` will not open your store.
+4. Choose **Check DNS**. DNS changes can take time. The domain is ready when **Connected** shows **Yes** in the domain list.
+5. If you have more than one domain, choose **Make Primary** on the connected domain your checkout links should use.
 
 ### Email Sending Domains
 

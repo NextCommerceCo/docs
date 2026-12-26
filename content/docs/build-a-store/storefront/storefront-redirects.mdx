@@ -6,7 +6,7 @@ URL redirects let you send visitors and search engines from one URL to another. 
 
 <Callout type="warn">
 
-Redirects apply even when a page exists at that address, and take effect within about a minute. A rule that is too broad can block your checkout, order status, and customer account pages.
+Redirects apply even when a page exists at that address. A rule that is too broad can block your checkout, order status, and customer account pages.
 
 </Callout>
 
@@ -21,12 +21,12 @@ Choose **Add Redirect** to open the redirect form:
 
 Check the **Match using regular expressions** option to use regex patterns in both the From and To fields.  This lets you create flexible redirects that match multiple URLs with a single rule.
 
-Leave this unchecked to redirect one exact address, such as `/`. The same address with `?` text after it is not redirected.
+Leave this unchecked to redirect one exact address. The same address followed by `?` is not redirected.
 
 When it is checked:
 
-* Patterns match from the start of the address, and anything can follow. `/old` also matches `/older-page/`, and `/` matches every page. End the pattern with `$` for an exact match.
-* The address includes any `?` text and is case-sensitive.
+* Patterns match the start of the address. `/old` also matches `/older-page/`, and `/` matches every page. End the pattern with `$` for an exact match.
+* Matching is case-sensitive and includes any `?` text.
 * Unmatched text is kept. `/old/` to `/new/` sends `/old/item/` to `/new/item/`. End the pattern with `(.*)` to drop it.
 * The pattern must not match the new address, or the page never loads. For example, `/blog` also matches `/blog-new`.
 
@@ -42,7 +42,7 @@ Regex redirects support capture groups, so you can reference matched segments in
 
 <Callout type="warn">
 
-Invalid regular expressions are silently ignored.  After you save, wait a minute, then check the redirected address, your homepage, a product page, and your checkout in a private browser window. If the wrong page redirects, edit or delete the rule.
+Invalid regular expressions are silently ignored.  After you save, wait a minute, then check the redirect, your homepage, a product page, and your checkout in a private browser window.
 
 </Callout>
 

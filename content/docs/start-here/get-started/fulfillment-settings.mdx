@@ -6,21 +6,19 @@ description: "Set up Shipping Methods, Prices, and Fulfillment Locations"
 
 Navigate to **Settings > Fulfillment** to add or edit fulfillment locations in your store.  A Location is equivalent to a fulfillment provider's physical warehouse.
 
-If a supplier or warehouse ships for you, connect its app. For apps such as ShipStation, create the location first, then select it in the app. Other apps add their own location. If no app fits, contact NEXT support.
-
-To add a location, choose **Add Location** and enter a name and address. Locations you add start as **Manual**. NEXT does not send their orders to anyone. Your team ships them and chooses **Fulfill Items** on the order.
+To add a location, choose **Add Location** and enter a name and address. New locations are **Manual**: NEXT does not send their orders to anyone, and your team ships them with **Fulfill Items** on the order.
 
 Open the location to manage its **Location Address** and **Destination Countries**.
 
 Set up **Allowed Destination Countries** to define which countries this Location can serve, and to give orders from those countries priority routing to this Location.  This field is the highest-priority input to [Location-Based Routing](/docs/features/fulfillment-guide/location-based-routing) — leaving it empty means the Location serves every country but isn't prioritized for any.  Note: the Location's name (e.g. "US Warehouse") has no effect on routing; only the Allowed Destinations list does.
 
-For automated fulfillment by [Shipstation](/docs/apps/shipstation) or another supported integration, set up the corresponding **App**. The app sets **Processing By**, which you cannot change on the location. In **Settings > Fulfillment**, check that **Processing By** shows the app for every location it ships from, and that no Manual location serves the same countries by mistake.
+For automated fulfillment by [Shipstation](/docs/apps/shipstation) or another supported integration, set up the corresponding **App**. ShipStation needs the location to exist first. Other apps add their own. Then check that **Processing By** shows the app for each location it ships from, and that no Manual location serves the same countries.
 
-Link each product to the location that ships it, or NEXT will not send its orders there. On the product's **Inventory** card, or under **Edit** for each variant, choose **Add Location** and pick the location. If you track stock, enter the **Number in Stock**. Then choose **Save**. See [Inventory](/docs/build-a-store/catalogue/inventory).
+Link each product to the location that ships it, or NEXT will not send its orders there. On the product's **Inventory** card, or under **Edit** for each variant, choose **Add Location**. See [Inventory](/docs/build-a-store/catalogue/inventory).
 
 <Callout type="success" title="Preparing to Go Live?">
 
-Physical-product stores need at least one fulfillment location and one shipping method with pricing in each selling currency. If an app such as ShipStation or Shop Sync handles fulfillment, check that **Processing By** shows the correct app for the location.
+Physical-product stores need at least one fulfillment location and one shipping method with pricing in each selling currency.
 
 </Callout>
 

@@ -12,7 +12,7 @@ Developers - see the [Testing Guide](https://developers.nextcommerce.com/docs/ad
 
 <Callout type="warn">
 
-Test orders are not sent for shipping automatically. **Do not choose Request Fulfillment on a test order** unless you are testing fulfillment. The location could ship it, so tell them first.
+Test orders are not sent for shipping automatically, but **Request Fulfillment** does send them, and the location could ship them. To test fulfillment, tell the location first.
 
 </Callout>
 
@@ -41,9 +41,9 @@ Both actions apply to the entire store, regardless of filters or selected rows. 
 
 Deleting a test order does not cancel it at your fulfillment location, which could still ship it.
 
-1. In **Orders**, clear any search or filters, then set the **Is Test Order** filter to **Yes**. Check the **Timeline** of every order for a fulfillment request.
-2. For each order that was sent, choose **Request Cancellation**, not **Cancel Request**, and wait for **Cancellation Accepted**.
-3. If the cancellation is rejected or unavailable, ask the location to stop the order and wait for them to confirm.
+1. In **Orders**, clear any search and filters, then set **Is Test Order** to **Yes**. Check each order's **Timeline** for a fulfillment request.
+2. If one was sent, choose **Request Cancellation**, not **Cancel Request**, and wait for **Cancellation Accepted**.
+3. If it is rejected or unavailable, ask the location to confirm the order is stopped.
 
 </Callout>
 

@@ -33,10 +33,10 @@ Learn more about the [NEXT Campaigns API](https://developers.nextcommerce.com/do
 
 Before launch:
 
-* In Campaigns App **Domains**, add each domain the funnel uses. Orders from unlisted domains are refused. Set live domains to **Production**. **Development** domains accept live orders but do not record analytics.
+* In Campaigns App **Domains**, add each live domain as **Production**. Orders from unlisted domains are refused, and **Development** domains do not record analytics.
 * Give your developer the campaign's API key from **Developer**.
-* Note the **Payment Gateway Group** in the campaign's **Settings**. In your store's **Settings > Payments**, check that this group contains your live gateways and not the Test Gateway. If your developer's code names a gateway or group, check that it is the live one.
-* Place a [test order](/docs/manage/orders/test-orders) on the live domain with a NEXT test card. Do not request fulfillment on it. Test cards skip the payment gateway, so this does not test your live gateway.
+* In your store's **Settings > Payments**, check that the campaign's **Payment Gateway Group** contains your live gateways and not the Test Gateway. Ask your developer to remove any test gateway from the funnel's code.
+* Place a [test order](/docs/manage/orders/test-orders) on the live domain. This does not test your live gateway.
 
 <Callout type="info" title="Manage campaigns over the Admin API">
 
