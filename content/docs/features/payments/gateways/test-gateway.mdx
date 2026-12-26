@@ -2,7 +2,7 @@
 title: "Test Gateway"
 description: "Place test orders without a live payment processor"
 ---
-The Test Gateway lets you place orders end to end without sending anything to a live processor. Use it to check checkout, offers, subscriptions, and fulfillment before going live.
+The Test Gateway lets you place orders without sending anything to a live processor. Use it to check checkout, offers, subscriptions, and fulfillment before going live.
 
 ## Setup
 
@@ -34,15 +34,13 @@ Alternative payment methods are not available on the Test Gateway.
 
 [3DS2](/docs/features/payments/3ds2-payments) is supported. On the gateway's **3DS** card, set **3DS Mode** to **Smart** or **Always On**.
 
-You then set up a **3DS Merchant Profile**. It needs your merchant name and the country your business is registered in, plus an **Acquirer BIN**, **Merchant ID (MID)**, and **MCC code** for each card network you want authenticated. Your acquiring bank or processing provider issues these values.
+Then set up a **3DS Merchant Profile** with your merchant name, the country your business is registered in, and an **Acquirer BIN**, **Merchant ID (MID)**, and **MCC code** for each card network you want authenticated. Your acquiring bank or processing provider issues these values.
 
 See [3DS2 Payments](/docs/features/payments/3ds2-payments) for Smart mode, Optimized 3DS2, and retrying cards that are not enrolled.
 
-Use this gateway to rehearse the authentication flow before switching to a live one.
-
 ## Test Transactions
 
-Transactions made on this gateway are flagged as test transactions. Filter them out of the transactions list with the **Is Test Transaction** filter. See [Payment Transactions](/docs/features/payments#payment-transactions).
+Transactions on this gateway are flagged as test transactions. Use the **Is Test Transaction** filter to exclude them from the [transactions list](/docs/features/payments#payment-transactions).
 
 ## Authorize & Capture
 

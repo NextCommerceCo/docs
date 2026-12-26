@@ -2,7 +2,7 @@
 title: "Campaigns App"
 description: "Connect custom checkouts to NEXT Campaigns API"
 ---
-Campaigns App simplifies and accelerates the deployment of custom marketing funnels and checkouts with Next Commerce's Campaigns API.
+Campaigns App lets you run custom marketing funnels and checkouts on Next Commerce's Campaigns API.
 
 <Callout type="success" title="Preparing to Go Live?">
 
@@ -14,17 +14,13 @@ Open **Sales Channels > Campaigns** in the dashboard. If Campaigns is missing, c
 
 ## Custom Funnels with Campaigns API
 
-Next Commerce supports fully custom marketing funnels, including checkouts and post-purchase upsells. The server-side API method for creating fully custom flows is to use the [Admin API](https://developers.nextcommerce.com/docs/admin-api/guides/external-checkout) with a server-to-server connection.
-
-With **Campaigns App**, there is no need for server-to-server backend API integration. The Campaigns App uses a frontend CORS-enabled API to allow custom funnels without a backend integration.
+Campaigns App uses a frontend CORS-enabled API, so custom funnels, checkouts, and post-purchase upsells need no backend integration. For a server-to-server integration, use the [Admin API](https://developers.nextcommerce.com/docs/admin-api/guides/external-checkout) instead.
 
 <Callout type="info">
 
-Developers can use the pre-built [Campaign Cart SDK](https://developers.nextcommerce.com/docs/campaigns/cart-system) and [Campaign Page Kit](https://developers.nextcommerce.com/docs/campaigns/page-kit) starter templates to accelerate custom marketing funnel development in Campaigns App.
+Developers can start from the pre-built [Campaign Cart SDK](https://developers.nextcommerce.com/docs/campaigns/cart-system) and [Campaign Page Kit](https://developers.nextcommerce.com/docs/campaigns/page-kit) starter templates, or build on the [NEXT Campaigns API](https://developers.nextcommerce.com/docs/campaigns/api).
 
 </Callout>
-
-Learn more about the [NEXT Campaigns API](https://developers.nextcommerce.com/docs/campaigns/api) and the best practices for creating and deploying fully custom customer experiences.
 
 ## Set Up a Campaign
 
@@ -40,24 +36,22 @@ Before launch:
 
 <Callout type="info" title="Manage campaigns over the Admin API">
 
-Campaigns, products (packages), shipping methods, and offers can also be created, cloned, and updated programmatically through the [Campaigns Admin API](https://developers.nextcommerce.com/docs/campaigns/admin-api). Allowed domains are still configured in Campaigns App **Domains**.
+Campaigns, products (packages), shipping methods, and offers can also be created, cloned, and updated through the [Campaigns Admin API](https://developers.nextcommerce.com/docs/campaigns/admin-api). Allowed domains are still configured in Campaigns App **Domains**.
 
 </Callout>
 
 ## Configure Campaigns App
 
-Open **Sales Channels > Campaigns** from the dashboard sidebar.
+Open **Sales Channels > Campaigns**, then select **Domains** from the Campaigns App sidebar.
 
-From the Campaigns App sidebar, select **Domains**.
-
-* Select **Add Domain** to whitelist a domain for your custom marketing funnel.
-* Specify the domain's **Environment** - whether it should be used for **Development** or **Production**.
+* Select **Add Domain** to whitelist a domain for your funnel.
+* Choose its **Environment**: **Development** or **Production**.
 
 Both domain types accept live orders, but analytics tracking events are not recorded on Development domains.
 
 <Callout type="warn">
 
-Campaigns API requires that all API calls are made from a whitelisted domain for security purposes.
+The Campaigns API only accepts calls from whitelisted domains.
 
 </Callout>
 
@@ -103,7 +97,7 @@ Open a campaign and select **Settings** to change the values above, plus:
 
 * **Recalculate Prices for All Currencies** - shown on multi-currency campaigns when you change a shipping price; converts the new price into the other currencies.
 * **PayPal Account** - assign a PayPal account to the campaign, or leave blank to use the store's [default PayPal account.](/docs/features/payments/paypal#configure-paypal)
-* **Statement Descriptor** - define a custom descriptor to appear on your customer's card statement for your campaign (for payment gateways supporting dynamic descriptors only).
+* **Statement Descriptor** - a custom descriptor for your customers' card statements (only for payment gateways that support dynamic descriptors).
 * **Enable Package Retail Price & Quantity** - shown under **Advanced** only on older campaigns that use package-level Retail Price or Quantity. Set every product's quantity to 1 before turning it off. New campaigns use [Offers & Discounts](/docs/apps/campaigns-app/campaigns-offers-and-discounts) for quantity pricing and savings.
 
 ### Campaign Workspace
@@ -125,9 +119,9 @@ Use the campaign's **Developer** workspace for:
 
 ### Campaigns App Logs
 
-Open **Developer** from a campaign, then use the **Logs** section to inspect that campaign's recent Campaigns API requests and responses. To investigate activity across campaigns, select **Logs** from the Campaigns App submenu.
+Open **Developer** from a campaign and use **Logs** to see its recent Campaigns API requests and responses. To see activity across campaigns, select **Logs** from the Campaigns App submenu.
 
-Logs are filterable by the following factors to help with debugging and performance analysis:
+Filter logs by:
 
 * API Method
 * Campaign

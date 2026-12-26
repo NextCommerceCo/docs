@@ -2,9 +2,9 @@
 title: "Apple Pay"
 description: "Offer Apple Pay on your storefront checkout and over the API"
 ---
-Apple Pay is supported as a payment method on the Next Commerce Storefront Checkout and over the [Admin API](https://developers.nextcommerce.com/docs/admin-api/guides/apple-pay).  Apple Pay allows customers using iOS, iPad, or Mac devices to securely and conveniently complete payments with a single tap.
+Offer Apple Pay on the Storefront Checkout and over the [Admin API](https://developers.nextcommerce.com/docs/admin-api/guides/apple-pay). Customers on iOS, iPad, or Mac devices pay with a single tap.
 
-Apple Pay is supported on the following gateways:
+Apple Pay is supported on these gateways:
 
 | Gateway | Notes |
 | --- | --- |
@@ -23,10 +23,10 @@ Contact support to confirm Apple Pay recurring billing on the gateways marked ab
 
 ## Add Apple Pay to a Gateway
 
-When you've added a supported payment gateway, enabling Apple Pay is simple:
+Once you've added a supported payment gateway:
 
-* From the **Settings > Payments** view, choose a gateway ID
-* On the Gateway Detail view, under **Apple Pay,** click **Enable**
+* In **Settings > Payments**, choose the gateway ID
+* Under **Apple Pay**, click **Enable**
 
 To offer Apple Pay in existing campaigns, open [Campaigns App](/docs/apps/campaigns-app):
 
@@ -37,14 +37,10 @@ To offer Apple Pay in existing campaigns, open [Campaigns App](/docs/apps/campai
 
 Apple Pay registers your store's [primary domain](/docs/start-here/get-started/link-domains#domains) for authenticating payments.
 
-If Apple Pay does not provide a first or last name in shipping data, NEXT falls back to the customer's profile name so the checkout can continue cleanly.
+If Apple Pay does not provide a first or last name in the shipping data, NEXT uses the name on the customer's profile.
 
 </Callout>
 
 ### Use Apple Pay on External Funnels (API)
 
-<Callout type="info">
-
-See our [Developer Documentation](https://developers.nextcommerce.com/docs/admin-api/guides/apple-pay) for instructions on implementing Apple Pay on the Admin API or Campaigns API.
-
-</Callout>
+See the [Developer Documentation](https://developers.nextcommerce.com/docs/admin-api/guides/apple-pay) to use Apple Pay on the Admin API or Campaigns API.

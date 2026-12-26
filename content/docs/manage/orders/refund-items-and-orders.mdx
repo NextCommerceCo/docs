@@ -14,44 +14,42 @@ Start the refund in your main Shopify store, not in NEXT or a separate Shop Pay 
 
 ## Refund Order Items
 
-To refund specific items from an order, from the [Order Details View](/docs/manage/orders/order-management#order-details-view), choose **Refund.**
-
-The Refund view offers several options to process refunds against both order line items, and entire orders.
+On the [Order Details View](/docs/manage/orders/order-management#order-details-view), choose **Refund**. You can refund specific items or the entire order.
 
 <Callout type="info">
 
-To be eligible for refunds, orders should have payment status as **Paid, Partially Paid,** or **Partially Refunded.**
+Orders can be refunded when their payment status is **Paid**, **Partially Paid**, or **Partially Refunded**.
 
 If the payment status is **Authorized**, the customer has not been charged. Do not capture the payment to refund it. To cancel the entire **Unfulfilled** order, choose **More Actions > Cancel Order** and tick **Process Payment Refund** to void the payment.  More on [Authorize & Capture](/docs/features/payments/authorize-and-capture-payments) payment flows.
 
 </Callout>
 
-[Unfulfilled](/docs/manage/orders/order-statuses#fulfillment-statuses) or [Fulfilled](/docs/manage/orders/order-statuses#fulfillment-statuses) status orders allow the option to select specific items in the order for cancellation and refunding.  Selecting an item, or a quantity of an item, will pre-populate a refund amount corresponding to the items selected.
+On [Unfulfilled](/docs/manage/orders/order-statuses#fulfillment-statuses) or [Fulfilled](/docs/manage/orders/order-statuses#fulfillment-statuses) orders, you can select items to cancel and refund. The refund amount fills in from the items and quantities you select.
 
-[Processing](/docs/manage/orders/order-statuses#fulfillment-statuses) status order items are not available to be refunded directly.  Since they are in the process of being fulfilled, they must first be canceled at the fulfillment partner using the [Request Cancellation](/docs/manage/orders/order-management#fulfillment-events) option (for supported integrations).
+[Processing](/docs/manage/orders/order-statuses#fulfillment-statuses) items can't be refunded directly. First cancel them at the fulfillment partner with [Request Cancellation](/docs/manage/orders/order-management#fulfillment-events) (for supported integrations).
 
-Amounts in the **Refund Amount** field are freely editable, up to the amount that remains available for refunding on the corresponding payment transaction. Selecting items is optional, but items you do not select [can still ship](#partially-refund-orders).
+You can edit the **Refund Amount**, up to the amount still available to refund on the payment transaction. Selecting items is optional, but items you do not select [can still ship](#partially-refund-orders).
 
 <Callout type="info">
 
-Items refunded from an order will also be removed from the order.  Refunded items from an **Unfulfilled** order will therefore not be posted to the fulfillment partner.
+Refunded items are removed from the order. Items refunded from an **Unfulfilled** order are not sent to the fulfillment partner.
 
 </Callout>
 
 ### Refund Shipping Costs
 
-When shipping costs have been charged to the customer, the option to **Refund Shipping** will be displayed along with the shipping method, and amount charged.
+If the customer was charged for shipping, the **Refund Shipping** option shows the shipping method and the amount charged.
 
 ### Process a Refund
 
-* Enter a Reason for Refund (optional), to be shown on the order's [Timeline](/docs/manage/orders/order-management#order-timeline)
-* Verify that the amount in the **Refund Amount** field is the desired amount
+* Enter a Reason for Refund (optional), shown on the order's [Timeline](/docs/manage/orders/order-management#order-timeline)
+* Check the **Refund Amount**
 * Choose whether to send the customer a [Refund Notification](/docs/start-here/get-started/support-and-notifications#notifications) email
 * Click **Refund**
 
 ## Partially Refund Orders
 
-It is always possible to bypass the selection of specific items for refunding, and simply process a refund against the payment transaction(s) on an order.
+You can also refund an amount without selecting items.
 
 <Callout type="warn" title="An amount-only refund does not stop shipping">
 
@@ -62,6 +60,6 @@ Unshipped items can still ship, even after a full refund. To stop them:
 
 </Callout>
 
-* Enter the desired amount to refund from a transaction in the **Refund Amount** field
+* Enter the **Refund Amount** for a transaction
 * Choose whether to send the customer a [Refund Notification](/docs/start-here/get-started/support-and-notifications#notifications) email
 * Click **Refund**

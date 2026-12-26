@@ -4,23 +4,21 @@ description: "Connect one or more domain names to your storefront and emails"
 ---
 <Callout type="warning">
 
-**Using Campaigns?** Storefront domains and Campaign domains are configured in different places. This page covers **storefront domains** — used for checkout links, PayPal, Apple Pay, and your store's public-facing pages. To add or change a domain for a Campaign funnel, go to **Sales Channels > Campaigns > Domains > Add Domain**. See [Campaigns App Domain Allowlist](/docs/apps/campaigns-app#configure-campaigns-app) for details.
+**Using Campaigns?** This page covers **storefront domains**, used for checkout links, PayPal, Apple Pay, and your store's public pages. To add or change a campaign funnel's domain, go to **Sales Channels > Campaigns > Domains > Add Domain**. See [Campaigns App Domain Allowlist](/docs/apps/campaigns-app#configure-campaigns-app).
 
 </Callout>
 
 ## Domains
 
-Next Commerce supports the use of vanity domain name(s) for your store.  Go to **Settings > Domains** to get your domain linked to your store.
-
-Add, Delete, and designate a domain as your store's Primary domain from this view.
+Go to **Settings > Domains** to add or delete domains and choose your store's Primary Domain.
 
 <Callout type="success" title="Preparing to Go Live?">
 
-Every store requires a Primary Domain before live commerce can be enabled. If you also send customer notifications from NEXT, set up and verify an Email Sending Domain so transactional emails use your brand domain.
+Every store requires a Primary Domain before live commerce can be enabled. If NEXT sends your customer notifications, also verify an Email Sending Domain so they use your brand domain.
 
 </Callout>
 
-The Primary Domain is used for [Checkout Links](/docs/manage/customers/checkout-links) created from customer carts via the Dashboard, as well as other links to your storefront, including express and redirect payment methods such as [PayPal](/docs/features/payments/paypal) and [Apple Pay](/docs/features/payments/apple-pay).
+The Primary Domain is used for [Checkout Links](/docs/manage/customers/checkout-links) created on the Dashboard and other links to your storefront, including express and redirect payment methods such as [PayPal](/docs/features/payments/paypal) and [Apple Pay](/docs/features/payments/apple-pay).
 
 <Callout type="warning" title="Changing DNS moves your visitors">
 
@@ -30,7 +28,7 @@ Leave your email (MX) records unchanged. If one points to your root domain, chan
 
 </Callout>
 
-Next Commerce strongly recommends [Cloudflare](https://www.cloudflare.com/plans/) for your domain names.  Cloudflare's Free account includes management tools to simplify your store setup, security, and administration.
+We recommend [Cloudflare](https://www.cloudflare.com/plans/) for your domain names. Its free account includes setup, security, and administration tools.
 
 1. In **Settings > Domains**, choose **Add Domain** and enter the domain, without `https://` or `www.`. Your first domain becomes the Primary Domain immediately, so connect it before you share store links.
 2. On the domain's page, choose **Connect Domain** if it is shown. Otherwise, copy the record under **Manual DNS Setup** to your DNS provider: a CNAME to `dns.29next.store` for a subdomain, or an A record for a root domain such as `yourbrand.com`.
@@ -40,16 +38,8 @@ Next Commerce strongly recommends [Cloudflare](https://www.cloudflare.com/plans/
 
 ### Email Sending Domains
 
-From the **Settings > Domains** view, you can view, edit, and **Add Email Sending Domains** to your store.
+1. In **Settings > Domains**, choose **Add Email Sending Domain**.
+2. Choose **View** on the domain, then **Connect Domain** if it is shown. Otherwise, add the CNAME (DKIM) records to your DNS.
+3. Choose **Check DNS**. New records can take up to 12 hours to be recognized.
 
-<Callout type="warning">
-
-For any Email Sending Domains that are set up, it is required to add DKIM verification records to your domain name's DNS settings to ensure email deliverability.
-
-</Callout>
-
-Click **Actions > View** to edit email verification settings:
-
-* CNAME records to add to your domain’s DNS records to enable **DKIM signing**, which ensures deliverability and reduces the chance of your store’s notifications ending up in customers’ spam folders.
-
-To re-verify DNS settings for an Email Sending Domain that's been set up, select **Check DNS**. Note that it may take up to 12 hours for new DNS records to be recognized.
+Until the domain is verified, your store's emails send from a default NEXT address.

@@ -2,7 +2,7 @@
 title: "Shop Pay"
 description: "Offer Shop Pay on your storefront checkout, in NEXT Campaigns, and over the API"
 ---
-Shop Pay is supported as a payment method on the Next Commerce Storefront Checkout, in NEXT Campaigns, and over the **Admin API**. Customers sign in to Shop Pay in a Shopify window and pay with their saved shipping and payment details, without typing a card number. In the United States, Canada, and the United Kingdom, eligible customers can also split the purchase with [Shop Pay Installments](https://help.shopify.com/en/manual/payments/shop-pay-installments).
+Offer Shop Pay on the Storefront Checkout, in NEXT Campaigns, and over the **Admin API**. Customers sign in to Shop Pay in a Shopify window and pay with their saved details. In the United States, Canada, and the United Kingdom, eligible customers can also split the purchase with [Shop Pay Installments](https://help.shopify.com/en/manual/payments/shop-pay-installments).
 
 Shop Pay runs through Shopify's [Shop Pay on any platform](https://help.shopify.com/en/manual/payments/shop-pay/shop-pay-on-any-platform) program. NEXT keeps the cart, prices, shipping, tax, and the order. Shopify Payments only takes the payment and pays it out, so Shop Pay doesn't use your NEXT gateways and needs no gateway association like Apple Pay or Google Pay.
 
@@ -10,13 +10,13 @@ Shop Pay runs through Shopify's [Shop Pay on any platform](https://help.shopify.
 
 <Callout type="info">
 
-Shop Pay needs its own Shopify store, created for Shop Pay. You [can't use an existing Shopify store](https://shopify.dev/docs/api/commerce-components/pay), and Shop Pay orders stay separate from any store you already run on Shopify. That store also needs Shopify Payments activated. Shopify sets the eligibility rules: your business must qualify for Shopify Payments, and it must be located in a [supported country](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries).
+Shop Pay needs its own Shopify store with Shopify Payments activated. You [can't use an existing Shopify store](https://shopify.dev/docs/api/commerce-components/pay), and Shop Pay orders stay separate from any store you already run on Shopify. Your business must qualify for Shopify Payments and be located in a [supported country](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries).
 
 </Callout>
 
 ### Sign up for Shop Pay
 
-Sign up at [shopify.com/solutions/shop-pay/enterprise](https://www.shopify.com/solutions/shop-pay/enterprise). Signing up creates a new Shopify store and admin used only for Shop Pay. Do this even if you already sell on Shopify.
+Sign up at [shopify.com/solutions/shop-pay/enterprise](https://www.shopify.com/solutions/shop-pay/enterprise), even if you already sell on Shopify. This creates the new Shopify store and admin.
 
 ### Activate Shopify Payments
 
@@ -64,23 +64,15 @@ When a default account is active, the Storefront Checkout shows a **Shop Pay** b
 
 Shop Pay isn't offered when the cart contains a subscription product. Customers see your other payment methods instead.
 
-</Callout>
-
-<Callout type="info">
-
-Shop Pay can't be charged again after checkout. Each Shop Pay payment is good for one charge, and Shopify doesn't share the card, so subscriptions and one-click post-purchase upsells aren't available for Shop Pay orders.
+Each Shop Pay payment is good for one charge, and Shopify doesn't share the card, so one-click post-purchase upsells aren't available for Shop Pay orders.
 
 </Callout>
 
 ### Use Shop Pay on NEXT Campaigns
 
-<Callout type="info">
-
-NEXT Campaigns are external headless funnels: sales pages and checkouts hosted outside the NEXT storefront. Funnels built with the [Campaigns App](/docs/apps/campaigns-app) take Shop Pay through the [Campaigns API](https://developers.nextcommerce.com/docs/campaigns/api), with no backend integration needed. To offer it, add **Shop Pay** to the campaign's payment methods in the Campaigns App; turning on a Shop Pay account in NEXT doesn't add it to existing campaigns.
+Funnels built with the [Campaigns App](/docs/apps/campaigns-app) take Shop Pay through the [Campaigns API](https://developers.nextcommerce.com/docs/campaigns/api), with no backend integration needed. Add **Shop Pay** to the campaign's payment methods in the Campaigns App. Turning on a Shop Pay account in NEXT doesn't add it to existing campaigns.
 
 Funnels with their own server-side integration use the [Admin API](https://developers.nextcommerce.com/docs/admin-api/guides/external-checkout): create the order with the `shop_pay` payment method and send the customer to the returned `payment_complete_url`.
-
-</Callout>
 
 ## Managing Shop Pay Orders
 
