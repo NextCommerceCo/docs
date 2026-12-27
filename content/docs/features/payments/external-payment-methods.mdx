@@ -3,15 +3,11 @@ title: "External Payment Methods"
 description: "Accept offline or custom payments and mark orders as paid via external methods"
 ---
 
-External Payment Methods allow store administrators to define custom payment options for scenarios where payment is collected outside of the standard online checkout flow. This is useful for accepting bank transfers, cash on delivery, invoiced payments, or any other offline or external payment arrangement.
-
-When enabled, external payment methods appear as selectable options at the storefront checkout, alongside standard card and wallet payment methods.
+Use External Payment Methods when payment is collected outside the standard online checkout, such as bank transfers, cash on delivery, invoiced payments, or any other external arrangement. When enabled, they appear as options at the storefront checkout alongside card and wallet payment methods.
 
 ## Creating an External Payment Method
 
-To create an External Payment Method, navigate to **Settings > Payments** and find the **External Payment Methods** card. Choose **Add External Payment Method**.
-
-Configure the following fields:
+Go to **Settings > Payments**, find the **External Payment Methods** card, and choose **Add External Payment Method**. Configure these fields:
 
 | Field | Description |
 |-------|-------------|
@@ -29,11 +25,10 @@ Configure the following fields:
 
 ## Use Cases
 
-- **Bank transfers** — display account details in the Additional Details field; confirm payment manually when funds arrive.
-- **Cash on delivery** — mark as paid once delivery is confirmed.
-- **Invoiced payments** — for B2B or wholesale orders where payment terms apply.
-- **Custom external flows** — any scenario where payment is handled by a system outside of the standard gateway integration.
+- **Bank transfers:** display account details in the Additional Details field, and mark as paid when funds arrive.
+- **Cash on delivery:** mark as paid once delivery is confirmed.
+- **Invoiced payments:** for B2B or wholesale orders where payment terms apply.
 
 ## API Support
 
-External Payment Methods are also available via the [Admin API](https://developers.nextcommerce.com/docs/admin-api/guides/external-checkout) for programmatic order creation. This allows integrations to create orders with external payment methods and manage payment status via the API — useful for custom checkout flows, POS integrations, or third-party order management systems.
+On the [Admin API](https://developers.nextcommerce.com/docs/admin-api/guides/external-checkout), integrations such as custom checkouts, POS, or order management systems can create orders with external payment methods and manage payment status.

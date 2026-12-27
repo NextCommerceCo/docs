@@ -4,11 +4,9 @@ description: "Support 3D Secure 2 (3DS2) authentication for SCA-compliant card p
 ---
 ## 3D Secure 2 Payments
 
-3D-Secure v2 (3DS2) payments are fully supported in Next Commerce, both via the storefront checkout and for transactions created over the Admin API.
+For EU-based merchants, or merchants selling to EU-based customers, the PSD2 directive requires Strong Customer Authentication (SCA) on payment card transactions. 3DS2 meets this requirement with little or no friction for customers.
 
-For EU-based merchants, or merchants selling to EU-based customers, Strong Customer Authentication (SCA) is mandated under the PSD2 directive for payment card transactions.  3DS2 offers a low or no-friction method to achieve SCA compliance on your store's transactions.
-
-**3DS2** authentication is supported on Next Commerce for the following gateways:
+These gateways support **3DS2**, both at the storefront checkout and for transactions created over the Admin API:
 
 | Gateway | |
 | --- | --- |
@@ -36,7 +34,7 @@ Go to **Settings > Payments**, choose your gateway, and pick a **3DS Mode** on t
 
 ### Smart Mode
 
-Smart mode lets one gateway serve markets where 3DS is required and markets where it mostly adds friction. It decides per order from the billing address country.
+Smart mode decides per order from the billing address country.
 
 | Billing country | Result |
 | --- | --- |
@@ -93,4 +91,4 @@ Transactions charged without 3DS carry no liability shift, and card issuers in t
 
 ### Retry Non-3DS Enrolled Cards
 
-You may optionally choose to automatically **Retry Non-3DS Enrolled Cards as Standard Transaction** to gracefully re-attempt any transactions on cardholders which do not support 3DS payments.  Note that this setting should only be used with merchant accounts that support both 3DS and non-3DS transactions.
+Optionally, choose **Retry Non-3DS Enrolled Cards as Standard Transaction** to automatically re-attempt transactions when the cardholder does not support 3DS. Only use this setting with merchant accounts that support both 3DS and non-3DS transactions.

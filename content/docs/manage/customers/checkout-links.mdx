@@ -4,17 +4,17 @@ description: "Create quick links to send customers directly to a customized chec
 ---
 ## Creating Checkout Links
 
-Checkout Links are a simple way to create custom checkout experiences for your customers.  Place Checkout Links on any website, email, or web marketing channel to send customers directly to your store's checkout with items pre-loaded in their cart.  Your customer can then complete their purchase.
+Checkout Links send customers directly to your store's checkout with items already in their cart. Place them on any website, email, or web marketing channel.
 
-By appending [marketing source attribution](/docs/features/offers/marketing-attribution) parameters onto a custom Checkout Link, you can attribute the resulting sales from each link, and view them in [Reports](/docs/analytics/orders-reports#orders-by-utm).  For example, by appending unique **`utm_campaign`** values to several Checkout Links, you can track resulting sales across multiple marketing campaigns.
+Add [marketing source attribution](/docs/features/offers/marketing-attribution) parameters to attribute sales to each link, and view them in [Reports](/docs/analytics/orders-reports#orders-by-utm). For example, use a unique **`utm_campaign`** value on each link to track sales across multiple marketing campaigns.
 
-Checkout Links can define the contents of a cart, any coupon (voucher) codes to automatically apply discounts, and whether the cart items should be sold one-time, or as a subscription.
+Checkout Links can define the cart contents, coupon (voucher) codes to apply automatically, and whether items are sold one-time or as a subscription.
 
 ### Example Checkout Links
 
 #### As a One-time Purchase
 
-With the link below, two products would be added to the cart, and apply a voucher.
+This link adds two products to the cart and applies a voucher.
 
 ```
 https://<store domain>/checkout/add/?product=12:1&product=13:3&voucher=PROMO&currency=usd
@@ -22,7 +22,7 @@ https://<store domain>/checkout/add/?product=12:1&product=13:3&voucher=PROMO&cur
 
 #### As a Subscription
 
-With the following link, one product would be added to the cart as a subscription renewing every 3 months.
+This link adds one product to the cart as a subscription renewing every 3 months.
 
 ```
 https://<store domain>/checkout/add/?product=12:1:3:month&currency=usd
@@ -30,7 +30,7 @@ https://<store domain>/checkout/add/?product=12:1:3:month&currency=usd
 
 <Callout type="info">
 
-Replace \<store domain> in the link with the actual domain name of your store.  For example, all Checkout Links should follow the basic format\
+Replace \<store domain> with your store's domain name. All Checkout Links follow this basic format:\
 \
 `https://mystoredomain.com/checkout/add/`
 
@@ -38,7 +38,7 @@ Replace \<store domain> in the link with the actual domain name of your store.  
 
 ### Supported Parameters
 
-Checkout link parameters can be broadly split into two groups: Cart Parameters, which control the products, discounts, and sales model applied in the cart; and Attribution Parameters, which append marketing source attribution values to the cart and resulting orders.
+Cart Parameters control the products, discounts, and sales model in the cart. Attribution Parameters add marketing source attribution values to the cart and resulting orders.
 
 #### Cart Parameters
 
@@ -70,13 +70,13 @@ Open each link in a private browser window before you publish it. Check the prod
 
 #### Attribution Parameters
 
-In addition to populating items into the cart, you can pass marketing source attribution parameters to attribute the order to your marketing channel.  Marketing sources values can be viewed across all orders via [reports](/docs/analytics/orders-reports#orders-overview).
+Pass marketing source attribution parameters to attribute the order to your marketing channel. View the values across all orders in [reports](/docs/analytics/orders-reports#orders-overview).
 
 <Callout type="info">
 
-Checkout Links support adding custom [attribution metadata](/docs/build-a-store/technical-settings/metadata-fields-and-tags#metadata) values.  \
+Checkout Links support custom [attribution metadata](/docs/build-a-store/technical-settings/metadata-fields-and-tags#metadata) values.  \
 \
-Example checkout link format carrying metadata field "FBEVENT":
+Example link with the metadata field "FBEVENT":
 
 ```
 https://<store domain>/checkout/add/?product=12:1&attribution_metadata.FBEVENT=XYZ&currency=usd

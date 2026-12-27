@@ -2,11 +2,11 @@
 title: "Marketing Attribution"
 description: "Pass UTM, affiliate, and funnel source values with your orders to collect marketing and affiliate attribution data for reporting and partner postbacks."
 ---
-Pass marketing source attribution values with your orders to collect marketing and affiliate attribution data for [reporting](/docs/analytics/orders-reports#orders-overview) visibility, and partner marketing postbacks - for example when using tracking extensions like [Everflow](/docs/apps/everflow).
+Pass marketing and affiliate attribution values with your orders for [reporting](/docs/analytics/orders-reports#orders-overview) and partner postbacks, for example with tracking extensions like [Everflow](/docs/apps/everflow).
 
-Source attribution values are supported on the [Storefront](/docs/build-a-store/storefront) checkout and product pages, as well as on custom funnels integrated via the [Admin API](https://developers.nextcommerce.com/docs/admin-api).
+Attribution values are supported on the [Storefront](/docs/build-a-store/storefront) checkout and product pages, and on custom funnels integrated via the [Admin API](https://developers.nextcommerce.com/docs/admin-api).
 
-Pass [Google UTM parameters](https://ga-dev-tools.appspot.com/campaign-url-builder/), Affiliate / Sub-Affiliate, and Funnel values according to the unique source or marketing path. You may use the source attribution data when firing tracking pixels on the success / confirmation page.
+Pass [Google UTM parameters](https://ga-dev-tools.appspot.com/campaign-url-builder/), Affiliate / Sub-Affiliate, and Funnel values for each source or marketing path. You can use this data when firing tracking pixels on the success / confirmation page.
 
 ## Querystring Parameters
 
@@ -21,15 +21,15 @@ Pass [Google UTM parameters](https://ga-dev-tools.appspot.com/campaign-url-build
 
 ## Last Click Attribution
 
-Next Commerce applies a "Last Click" attribution model by default, meaning that attribution values are applied based on the most recent visit.  You may customize and control this behavior using the custom querystring parameter **`clear_attribution`**
+By default, attribution is "Last Click": values come from the most recent visit. Use the querystring parameter **`clear_attribution`** to change this.
 
-To preserve the "First Click" attribution values on a returning visitor, pass the querystring parameter **`clear_attribution=false`**
+To preserve the "First Click" attribution values on a returning visitor, pass **`clear_attribution=false`**.
 
-If you wish to apply additional attribution values to an existing visitor, you may pass **`clear_attribution=false`** in the querystring, along with the additional querystring parameters which will be saved alongside the initial values.  The most recent attribution value will take precedence in case of a duplicated value -- for example existing **`sub4=abc`** and new click **`sub4=123`**, value of **`123`** will be applied on **`sub4`** field.
+To add attribution values to an existing visitor, pass **`clear_attribution=false`** along with the additional querystring parameters. They are saved alongside the initial values. If a value is duplicated, the most recent one takes precedence. For example, with existing **`sub4=abc`** and new click **`sub4=123`**, **`123`** is applied to **`sub4`**.
 
 ## Cookies
 
-Two cookies are generated for the attribution data, split by marketing for UTM/Google parameters, and affiliate source values.
+Two cookies are generated for the attribution data: one for marketing UTM/Google parameters, and one for affiliate source values.
 
 | Cookie        | Detail                | Expires       |
 | ------------- | --------------------- | ------------- |
@@ -39,4 +39,4 @@ Two cookies are generated for the attribution data, split by marketing for UTM/G
 
 ## Data Storage
 
-The marketing source attribution data is kept in the cookies and sent to the store's database when a cart is created and associated to a customer. All marketing source attribution data is stored in its own data model, which can be queried from carts, orders, and subscriptions for reporting purposes.
+Attribution data is kept in the cookies and sent to the store's database when a cart is created and associated to a customer. It is stored in its own data model, which can be queried from carts, orders, and subscriptions for reporting.

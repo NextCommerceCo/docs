@@ -3,7 +3,7 @@ title: "Subscription Phases"
 description: "Schedule future changes to a subscription's items, pricing, shipping, and billing interval using phases"
 ---
 
-Subscription phases let store admins define distinct billing periods for a subscription, each with its own items, pricing, shipping method, and billing interval. Phases are scheduled on a timeline and applied automatically when their start date is reached.
+Each phase is a billing period with its own items, pricing, shipping method, and billing interval. Phases are applied automatically when their start date is reached.
 
 ## Upcoming Phases
 
@@ -13,11 +13,9 @@ Click **Add Phase** to configure a new phase.
 
 ## Configuring a Phase
 
-Each phase is configured with the following options:
-
 ### Subscription Items
 
-Define which products are included in this phase and at what price. From the items table:
+Set the products and prices for this phase from the items table:
 
 * **Add Products** — add new products to this phase
 * **Edit Price** — override the per-item price for this phase
@@ -28,7 +26,7 @@ A **Subscription Summary** panel shows a live preview of the phase subtotal, shi
 
 ### Shipping
 
-Set the **Shipping Method** and **Shipping Price** that will apply to renewal orders generated within this phase.
+Set the **Shipping Method** and **Shipping Price** for renewal orders generated within this phase.
 
 ### Recurring Interval Schedule
 
@@ -36,11 +34,11 @@ Set the billing **Interval** (Day, Week, or Month) and **Interval Count** for re
 
 ### Phase Duration
 
-Set the date range for the phase using the **Phase Duration** fields — a start date and either an end date or **Forever** for an open-ended phase.
+In the **Phase Duration** fields, set a start date and either an end date or **Forever** for an open-ended phase.
 
 <Callout type="warning">
 
-If a phase is set to **End** at a specific date, the subscription will be automatically canceled when that phase completes. The Subscription Detail view will display a **Cancels on...** badge to indicate this. To keep the subscription active beyond a phase's end date, add a trailing phase starting from that date.
+If a phase is set to **End** at a specific date, the subscription will be automatically canceled when that phase completes. The Subscription Detail view shows a **Cancels on...** badge to indicate this. To keep the subscription active beyond a phase's end date, add a trailing phase starting from that date.
 
 </Callout>
 
