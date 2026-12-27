@@ -10,7 +10,7 @@ To add a location, choose **Add Location** and enter a name and address. New loc
 
 Open the location to manage its **Location Address** and **Destination Countries**.
 
-**Allowed Destination Countries** sets which countries the location can serve, and gives it priority for orders from them. It is the highest-priority input to [Location-Based Routing](/docs/features/fulfillment-guide/location-based-routing). If it is empty, the location serves every country but is not prioritized for any. The location's name has no effect on routing.
+**Allowed Destination Countries** limits which countries the location can serve. If it is empty, the location serves every country. It does not give the location priority: when several locations can serve an order, [Location-Based Routing](/docs/features/fulfillment-guide/location-based-routing) chooses between them. The location's name has no effect on routing.
 
 For automated fulfillment by [Shipstation](/docs/apps/shipstation) or another supported integration, set up the corresponding **App**. ShipStation needs the location to exist first. Other apps add their own. Then check that **Processing By** shows the app for each location it ships from, and that no Manual location serves the same countries.
 
@@ -59,6 +59,6 @@ Place a [test order](/docs/manage/orders/test-orders) to check shipping availabi
 
 Choose whether orders are sent to your integrated location automatically.
 
-Optionally set an **Automatic fulfillment processing delay** to keep orders in **Confirmed** status for a number of hours before they move to **Processing** and are sent to fulfillment locations. This gives customers time to change or cancel an order.
+Set the **Automatic fulfillment processing delay** to keep orders **Unfulfilled** for a set number of minutes, from 10 (the default) to 4,320 (3 days), before they move to **Processing** and are sent to fulfillment locations. This gives customers time to change or cancel an order.
 
 See [Fulfillment Status Changes](/docs/manage/orders/order-statuses#fulfillment-statuses).

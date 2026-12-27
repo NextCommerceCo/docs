@@ -27,7 +27,7 @@ Exclusive Offers cannot be combined with other Offers. Non-Exclusive Offers can.
 
 **Tip:** You can attach multiple Offers to a single Coupon Code to combine discounts, such as "Buy 2, Get 1 Free" + "Free Shipping".
 
-To apply coupon codes directly from an "Add to Cart" button on the Storefront, use the [Cart JS API](/docs/build-a-store/technical-settings/cart-js-api).
+To apply coupon codes directly from an "Add to Cart" button on the Storefront, use the [Storefront GraphQL API](https://developers.nextcommerce.com/docs/storefront/graphql/mutations/add-voucher).
 
 </Callout>
 
@@ -39,11 +39,10 @@ To see Offer usage across your store, and filter by date range, view the [Orders
 
 ### View Offers
 
-Go to the **Offers** menu to create a New Offer or view all current Offers. The list shows each Offer's Offer Type, Discount Strategy, Priority, Availability status, Currency, and the lifetime Uses and Cost of the discounts granted.
+Go to the **Offers** menu to create a New Offer or view all current Offers. The list shows each Offer's Offer Type, Discount Strategy, Priority, Availability status, and Currency.
 
-Each Offer has an **Actions** menu:
+Choose **View** to open the Offer Details view, which shows the offer's total cost, number of orders, and number of uses. From there you can:
 
-* **Browse** - for Active offers, opens the storefront with an explanation of how a customer qualifies for the offer. Use it to check how an Offer is set up, and optionally test it in a shopping session.
-* **Stats** - opens the Offer Details view, showing the aggregated usage of the offer, the Orders that used it, and the total cost of any discounts applied.
-* **Edit** - opens the Offer Details Edit view, to set up and configure the Offer.
-* **Delete** - removes the Offer.
+* **Suspend** or **Reinstate** - stop the Offer from applying, or turn it back on.
+* **Clone** - create a new Offer from this one.
+* **Edit** - set up and configure the Offer.

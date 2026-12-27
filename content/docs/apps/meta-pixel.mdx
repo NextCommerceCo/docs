@@ -32,8 +32,8 @@ After you add a Meta Pixel, choose the **Default Meta Pixel** for your store. Op
 
 The app automatically adds your Meta Pixel JS to the storefront. It also creates these attribution [metadata](/docs/build-a-store/technical-settings/metadata-fields-and-tags#metadata) fields in your store for the Meta Conversions API:
 
-* **fb\_fbc** (required) - value from Meta Pixel JS to capture the click.
-* **fb\_fbp** (required) - value from Meta Pixel JS to capture the click.
+* **fb\_fbc** (required) - the click ID, from the Meta Pixel's `_fbc` cookie.
+* **fb\_fbp** (required) - the browser ID, from the Meta Pixel's `_fbp` cookie.
 * **fb\_pixel\_id** (optional) - pass a **Pixel ID** to use a different Meta Pixel than the app's Default in the Meta Conversions API post.
 * **fb\_test\_code** (optional) - pass test events. For developers only. See [Meta's documentation](https://developers.facebook.com/docs/marketing-api/conversions-api/using-the-api/#testEvents).
 * **fb\_event\_source\_url** (optional) - pass the URL the event happened on, such as an external marketing campaign.

@@ -22,14 +22,12 @@ Enter your account credentials in the TaxJar settings:
 
 * **API Token**\
   The API Token from your TaxJar account
-* **Enable Logging** \
-  Keeps logs for debugging. We recommend leaving this disabled unless you are having technical issues with TaxJar in your store.
 * **Default Product Tax Code** \
   The default TaxJar Product Tax code for your products, used when a more specific Tax Code is not set.
 
 ### Setting Up Tax Codes
 
-To assign a Tax Code to a product, open your [Catalogue](/docs/build-a-store/catalogue#create-products) and choose a Product. If you don't assign a [Tax Code](/docs/build-a-store/catalogue/tax-settings) to a product, the **Default Product Tax Code** is applied.
+To assign a Tax Code to a product, open [Products](/docs/build-a-store/catalogue#create-products) and choose a Product. If neither the product nor its Category has a Tax Code, the **Default Product Tax Code** is applied.
 
 #### Assigning Tax Codes to Products
 
@@ -37,9 +35,9 @@ On the Product Details tab, enter the Tax Code corresponding to the product. To 
 
 #### Assigning Tax Codes to Categories
 
-In **Catalogue > Categories**, choose a Category and assign a Tax Code to cover all the Products in it.
+In **Products > Categories**, choose a Category and assign a Tax Code to cover all the Products in it.
 
-If a Product and its Category have different Tax Codes, the Product's Tax Code takes precedence.
+If a Product and its Category have different Tax Codes, the Product's Tax Code takes precedence. If a Product is in several Categories with different Tax Codes, set the Tax Code on the Product.
 
 ### Handling Refunded Orders
 

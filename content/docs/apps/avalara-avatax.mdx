@@ -28,10 +28,6 @@ Enter your account credentials in the AvaTax settings:
   Your AvaTax license key.
 * **Environment**\
   Sandbox (for testing) or Production (for Live mode). Use the account credentials for the selected environment.
-* **Enable Logging** \
-  Keeps logs for debugging. We recommend leaving this disabled unless you are having technical issues with AvaTax in your store.
-* **Commit Transaction** \
-  Submitting transactions as “Committed” at the time an order will send them to AvaTax and they will not be editable later. Disable this setting to leave transactions as “Uncommitted” in AvaTax, requiring manual review and commitment in your AvaTax account.
 * **Company Code** \
   The company or organization in your AvaTax account to connect to your store.
 * **Default Product Tax Code** \
@@ -40,10 +36,14 @@ Enter your account credentials in the AvaTax settings:
   Applied to all shipping methods in your store.
 * **Default Currency**\
   Your AvaTax account's default currency.
+* **Currencies with Prices Including Tax**\
+  Prices in these currencies are calculated as tax inclusive.
+
+NEXT submits transactions to AvaTax as **Committed**, after the order's payment succeeds.
 
 ### Setting Up Tax Codes
 
-To assign a Tax Code to a product, open your [Catalogue](/docs/build-a-store/catalogue#create-products) and choose a Product. If you don't assign a Tax Code to a product, the **Default Product Tax Code** is applied.
+To assign a Tax Code to a product, open [Products](/docs/build-a-store/catalogue#create-products) and choose a Product. If neither the product nor its Category has a Tax Code, the **Default Product Tax Code** is applied.
 
 #### Assigning Tax Codes to Products
 
@@ -51,9 +51,9 @@ On the Product Details tab, enter the Tax Code corresponding to the product. To 
 
 #### Assigning Tax Codes to Categories
 
-In **Catalogue > Categories**, choose a Category and assign a Tax Code to cover all the Products in it.
+In **Products > Categories**, choose a Category and assign a Tax Code to cover all the Products in it.
 
-If a Product and its Category have different Tax Codes, the Product's Tax Code takes precedence.
+If a Product and its Category have different Tax Codes, the Product's Tax Code takes precedence. If a Product is in several Categories with different Tax Codes, set the Tax Code on the Product.
 
 ### Handling Refunded Orders
 

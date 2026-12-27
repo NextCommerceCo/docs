@@ -19,7 +19,7 @@ Soft declines are coded in the 2000 range and are the result of an issuer-level 
 | 2000 | Do Not Honor           | Soft         |
 | 2001 | Insufficient Funds     | Soft         |
 | 2002 | Limit Exceeded         | Soft         |
-| 2003 | Processor Declined     | Soft         |
+| 2003 | Issuer Declined        | Soft         |
 | 2004 | Authorization Required | Soft         |
 | 2005 | Processing Error       | Soft         |
 
@@ -49,6 +49,7 @@ For codes relating to invalid customer input, such as address, CVV, or card expi
 | 3015 | Pick Up Card                                  | Hard         |
 | 3016 | 3DS Authentication Failed                     | Hard         |
 | 3017 | Blocked by Block List                         | Hard         |
+| 3018 | Unsupported card type for gateway             | Hard         |
 | 4000 | Bank Account Declined                         | Hard         |
 | 4001 | Bank Account Requires Additional Verification | Hard         |
 | 4002 | Bank Account Routing Number Invalid           | Hard         |
@@ -66,3 +67,5 @@ Errors are coded in the 5000 range and indicate a problem with the payment metho
 | 5004 | Payment Method Invalid Parameter | Error        |
 | 5005 | Error Invalid Country Code       | Error        |
 | 5006 | Invalid Cardholder Name          | Error        |
+| 5007 | Gateway is not active            | Error        |
+| 5008 | No available gateways            | Error        |
