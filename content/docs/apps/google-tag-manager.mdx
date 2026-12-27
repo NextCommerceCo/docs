@@ -4,12 +4,6 @@ description: "Load your GTM container on your storefront and push GA4-style ecom
 ---
 The **Google Tag Manager** app loads your Google Tag Manager (GTM) container on your storefront and pushes ecommerce events to the `dataLayer`, from product views through purchase. Tags in your container can then forward those events to GA4, Google Ads, or any other destination.
 
-<Callout type="info">
-
-Google Tag Manager is an installable app. Enable it from the **Apps** menu on your NEXT Dashboard.
-
-</Callout>
-
 The app works with any storefront theme and needs no theme edits. It loads the container through the theme's global header app hook and pushes events through NEXT's [storefront event tracking](https://developers.nextcommerce.com/docs/storefront/event-tracking), so it covers your storefront and checkout. Pages hosted outside your NEXT storefront, such as external funnels, need their own tracking.
 
 <Callout type="info">
@@ -28,7 +22,7 @@ If you only need GA4, the [Google Analytics 4](/docs/apps/google-analytics-4) ap
 
 <Callout type="warn">
 
-The app does nothing until a Container ID is set. Ticking **Enable Google Tag Manager** on its own does not load the container.
+The app does nothing until a Container ID is set.
 
 </Callout>
 

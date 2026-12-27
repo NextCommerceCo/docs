@@ -5,29 +5,20 @@ description: "Integrate Marketing Automation for Email & SMS"
 import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 import { ShoppingCart, ShoppingBag, Package, Truck, Navigation, PackageCheck, XCircle, RotateCcw, Repeat, CalendarX, CalendarClock } from 'lucide-react';
 
-Klaviyo is a leading ecommerce marketing automation and CRM platform that integrates with Next Commerce as an app. With Klaviyo, you can engage your prospects and customers at every step of the customer lifecycle through email and SMS.
-
-<Callout type="info">
-
-Klaviyo is an installable app, available from the Apps menu on your NEXT Dashboard.
-
-</Callout>
+Klaviyo is a marketing automation and CRM platform for email and SMS. The Klaviyo app syncs your store's events and customer profiles to your Klaviyo account.
 
 ## Overview
 
-Next Commerce integrates Klaviyo both in the storefront theme with Klaviyo's tracking JavaScript and behind the scenes with a server-to-server API integration.
-
 ### Installation
 
-To install the Klaviyo app on your store, navigate to Apps and find Klaviyo in the installable apps. During the installation flow, you'll be asked to provide access to your existing Klaviyo account to make the connection between your store and your Klaviyo account.
+On your NEXT Dashboard, go to **Apps** and install Klaviyo. During installation, you'll be asked to give access to your existing Klaviyo account.
 
 ### Supported Ecommerce Events
 
-NEXT syncs your store's events to Klaviyo so you can target customers across the
-lifecycle. Events arrive in Klaviyo two ways: Klaviyo's **onsite JavaScript** in your
-storefront theme, and a **server-to-server API** integration. NEXT also provides
-personalized checkout URLs, so customers may return to abandoned carts and check out
-with their details pre-populated.
+Events arrive in Klaviyo two ways: Klaviyo's **onsite JavaScript** in your storefront
+theme, and a **server-to-server API** integration. NEXT also provides personalized
+checkout URLs, so customers can return to abandoned carts and check out with their
+details pre-populated.
 
 #### Onsite events (Klaviyo JavaScript)
 
@@ -102,9 +93,7 @@ the trigger and a sample payload.
 
 <Callout type="info">
 
-The **Started Checkout** event is supported by both the front-end Klaviyo JavaScript tag and the server-to-server API.
-
-To prevent duplicate events from firing, you may wish to disable the **Send Started Checkout Event with Abandoned Cart** setting in the Klaviyo app settings.
+Both the Klaviyo JavaScript tag and the server-to-server API support the **Started Checkout** event. To prevent duplicate events, you can disable the **Send Started Checkout Event with Abandoned Cart** setting in the Klaviyo app settings.
 
 </Callout>
 
@@ -1180,32 +1169,30 @@ These store webhooks are also synced but do not create a Klaviyo metric event:
 
 ## Configure Klaviyo
 
-Once you've installed Klaviyo, choose **Actions > Settings** to configure the connection between your store and your Klaviyo account.
-
-The app install process automatically connects your Klaviyo account with Next Commerce via the Klaviyo API. No manual configuration is required.
+Installing the app connects your Klaviyo account automatically through the Klaviyo API. No manual configuration is required. To change the settings below, choose **Actions > Settings**.
 
 ### Delay Order Confirmation Events
 
-Select this to delay the posting of order events to Klaviyo by 10 minutes, to allow for post-checkout upsells to be added to the original order. This ensures that Klaviyo captures the full value of orders.
+Select this to delay order events to Klaviyo by 10 minutes, to allow time for post-checkout upsells to be added to the original order, so Klaviyo captures its full value.
 
 ### Default Subscription List
 
-Choose the list from your Klaviyo account to use as the default for all email signups processed by the Klaviyo app. It's recommended to set this list to "Single Opt-in" in Klaviyo in the list's consent settings to ensure that customers who opt in on your website forms are successfully subscribed to your email flows and campaigns.
+Choose the default Klaviyo list for all email signups processed by the app. We recommend setting this list to "Single Opt-in" in its Klaviyo consent settings, so customers who opt in on your website forms are subscribed to your email flows and campaigns.
 
 ### SMS Consent
 
-Optionally, choose to enable SMS consent if you wish to communicate with your customers by SMS. _Note: you must obtain explicit informed consent from your customers before sending SMS marketing to them._
+Optionally, enable SMS consent to message your customers by SMS. _You must obtain explicit informed consent from your customers before sending SMS marketing to them._
 
 <Callout type="info">
 
-If you have obtained SMS consent from your customers on your storefront or custom marketing funnels, you may designate your SMS consent list in Klaviyo to add customers with "Single Opt-In". For more on the requirements for SMS consent, see [Klaviyo's docs.](https://help.klaviyo.com/hc/en-us/articles/115005251108-Understanding-the-double-opt-In-process)
+If you have obtained SMS consent from your customers on your storefront or custom marketing funnels, you can designate your SMS consent list in Klaviyo to add customers with "Single Opt-In". For more on the requirements for SMS consent, see [Klaviyo's docs.](https://help.klaviyo.com/hc/en-us/articles/115005251108-Understanding-the-double-opt-In-process)
 
 </Callout>
 
 ### Sending Test Data to Klaviyo
 
-It is recommended to only use the **Enable Sending Test Data** to Klaviyo setting when testing your integration and data flow. For general use, this setting should be disabled to prevent Klaviyo from counting test order values as real store revenue.
+Use the **Enable Sending Test Data** to Klaviyo setting only when testing your integration. Otherwise keep it disabled, so Klaviyo does not count test order values as real store revenue.
 
 ### Sync Products
 
-To sync your product [Catalogue](/docs/build-a-store/catalogue), in the Klaviyo app simply check the **Sync Product Catalogue to Klaviyo** checkbox, and all of your store's products will be automatically synced to Klaviyo.
+Check **Sync Product Catalogue to Klaviyo** in the Klaviyo app to automatically sync all the products in your [Catalogue](/docs/build-a-store/catalogue).
