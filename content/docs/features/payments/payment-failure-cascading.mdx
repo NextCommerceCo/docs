@@ -17,10 +17,10 @@ In [Payments Settings](/docs/start-here/get-started/add-payment-providers):
 When this setting is enabled, declined bankcard transactions are re-attempted _one time only_, if the initial decline reason code is one of the following:
 
 * 2000 - Do Not Honor
-* 2003 - Processor Declined
+* 2003 - Issuer Declined
 * 2004 - Authorization Required
 * 2005 - Processing Error
-* 3007 - Invalid Card
+* 3007 - Invalid Transaction
 * 3011 - Merchant Error
 
 Transactions that go through [3DS](/docs/features/payments/3ds2-payments) are not re-attempted.
@@ -42,7 +42,7 @@ Re-attempting is not recommended when the initial response returns a **Hard Decl
   "payment_details": "Unable to process the purchase transaction.",
   "payment_response_code": "2000",
   "payment_method": {
-     "card_token:"1hSk5wZmkCtgaC3TOtahuV6Z2R",
+     "card_token": "1hSk5wZmkCtgaC3TOtahuV6Z2R"
     }
 }
 ```
