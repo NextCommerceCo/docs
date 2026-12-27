@@ -4,21 +4,21 @@ description: "Set up one or multiple fulfillment locations to orchestrate order 
 ---
 ## Multi-Location Fulfillment
 
-Next Commerce supports fulfilling your products from multiple unique locations.  Further, a single order having items fulfilled from multiple locations (split fulfillments) is also supported.
+You can fulfill products from multiple locations. Items in a single order can also ship from different locations (split fulfillments).
 
 <Callout type="info">
 
-For more about setting up and managing fulfillment locations, check out the [Fulfillment Settings](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations) set up documentation.
+To set up and manage fulfillment locations, see [Fulfillment Settings](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations).
 
 </Callout>
 
 ## Order Routing Rules
 
-When orders contain products that can be shipped from more than one location, the following rule set applies to select the fulfillment location.
+When an order's products can ship from more than one location, these rules select the fulfillment location.
 
 ### 1. Allowed Destination Country
 
-If [Allowed Destination Countries](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations) are configured on a fulfillment location, then orders from the specified country will be priority routed to that location.
+If [Allowed Destination Countries](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations) are configured on a fulfillment location, orders from those countries are priority routed to that location.
 
 > _Example_
 >
@@ -46,13 +46,13 @@ If [Allowed Destination Countries](/docs/start-here/get-started/fulfillment-sett
 
 ### 2. Available Inventory
 
-Fulfillment locations are chosen first based on having available inventory (unless backorders are set as enabled at the product level).
+Fulfillment locations with available inventory are chosen first (unless backorders are enabled at the product level).
 
-This primary logic allows for a smooth transition path when merchants wish to change fulfillment locations. They simply add their new Location for given products, and adjust inventory available as needed to transition order routing.
+To change fulfillment locations, add the new Location to the products, then adjust available inventory to move order routing.
 
 ### 3. Minimize Split Fulfillments
 
-Products are grouped together when possible to ship from the same fulfillment location with an aim to reducing fulfillment costs.
+Products are grouped to ship from the same fulfillment location when possible, to reduce fulfillment costs.
 
 > _Example_
 >
@@ -62,27 +62,27 @@ Products are grouped together when possible to ship from the same fulfillment lo
 
 ### 4. Minimize Cross Border Shipments
 
-Fulfillment locations within the same country as the customer's shipping address are preferred to reduce cross-border shipments.
+Fulfillment locations in the same country as the customer's shipping address are preferred.
 
 > _Example_
 >
 > Fulfillment locations are in Los Angeles and London, and the customer's shipping address is in New York.
 >
-> Los Angeles location is chosen because it's within the same country (the shipment wouldn't have to cross a border).
+> Los Angeles is chosen because it's in the same country.
 
 ### 5. Nearest Location
 
-If multiple (or zero) fulfillment locations are available within the shipping country, the closest geographic location is selected to ship orders the shortest distance.
+If multiple (or zero) fulfillment locations are available within the shipping country, the geographically closest location is selected.
 
 > _Example_
 >
 > Order products are available in both Los Angeles and New York fulfillment locations, and the customer's shipping address is in Chicago.
 >
-> The New York fulfillment location would be chosen because it's geographically closer to Chicago.
+> New York is chosen because it's closer to Chicago.
 
 <Callout type="info">
 
-**Tip** for merchants drop-shipping from overseas providers:
+**Tip** for drop-shipping from overseas providers:
 
 It's often useful to set the [Fulfillment Location](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations) address to your physical Returns handling address, or a local address in the region of sales.
 

@@ -2,7 +2,7 @@
 title: "Order Statuses"
 description: "Order and Fulfillment statuses and how they affect your order lifecycle"
 ---
-Below is an overview of the Statuses that Orders transition through during the order lifecycle.  These are separate from Fulfillment Statuses that apply to orders and their line items.
+Orders move through the Statuses below. These are separate from Fulfillment Statuses, which apply to orders and their line items.
 
 | **Open**     | <p>The Order has been confirmed, and if Paid will be sent to the fulfillment location, with a default delay of 30 minutes.  <br /><br />This delay is configurable in your store <a href="../../start-here/get-started/fulfillment-settings.md"><strong>Fulfillment</strong></a><a href="../../start-here/get-started/fulfillment-settings.md#fulfillment-settings"> </a>settings.</p> |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -11,22 +11,20 @@ Below is an overview of the Statuses that Orders transition through during the o
 
 <Callout type="info">
 
-While an order's items are in Unfulfilled Status, they can be manually set to **On Hold** status by choosing **Hold Fulfillment.**  This is useful in cases when an order should be held pending an update of customer information, such as clarification on a shipping address.
+While an order's items are in Unfulfilled Status, choose **Hold Fulfillment** to set them to **On Hold**, for example while you confirm a shipping address.
 
-It's important to note that **On Hold** orders will _not_ be submitted for fulfillment, so they must be manually restarted once repaired, but choosing **Release Fulfillment**.
+**On Hold** orders will _not_ be submitted for fulfillment until you choose **Release Fulfillment**.
 
-To immediately send an Unfulfilled order to the fulfillment location, bypassing any fulfillment delay, choose **Request Fulfillment.**
+To send an Unfulfilled order to the fulfillment location immediately, bypassing any fulfillment delay, choose **Request Fulfillment**.
 
  \
-When an order is already in Processing Status, it can be manually advanced to Fulfilled status, by choosing **Fulfill Items.**  You will be prompted to (optionally) enter shipment carrier, tracking number, and send the customer a shipment notification.
+To manually advance an order from Processing Status to Fulfilled status, choose **Fulfill Items**. You can optionally enter the shipment carrier and tracking number, and send the customer a shipment notification.
 
 </Callout>
 
 ## Fulfillment Statuses
 
-Along with Order Statuses, orders and each line item that comprises them carry a fulfillment status.  See [Fulfillment Statuses](/docs/features/fulfillment-guide/fulfillment-statuses).
-
-Once you're comfortable with Orders and related features, you can explore aggregated reports of orders by source attribution and other key data points
+Orders and each of their line items also carry a fulfillment status. See [Fulfillment Statuses](/docs/features/fulfillment-guide/fulfillment-statuses).
 
 <Cards>
   <Card title="Orders Reports" description="View combined order metrics, with product and marketing source performance" href="/docs/analytics/orders-reports" />
