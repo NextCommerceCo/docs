@@ -2,19 +2,19 @@
 title: "Payment Failure Cascading"
 description: "Re-attempt failed customer transactions to save checkouts"
 ---
-Merchants with more than one payment gateway may wish to support _cascading_ - ie. the immediate re-attempt of a failed bankcard transaction at checkout onto a secondary gateway.
+With more than one payment gateway, you can use _cascading_: a failed bankcard transaction at checkout is immediately re-attempted on a secondary gateway.
 
 ## Automatic Re-Attempt Flow
 
-From the [Payments Settings](/docs/start-here/get-started/add-payment-providers) follow the following steps to set up decline re-attempts:
+In [Payments Settings](/docs/start-here/get-started/add-payment-providers):
 
 * Create a new [Gateway Group](/docs/start-here/get-started/add-payment-providers#create-gateway-groups) to use for re-attempting declined charges
-* Add one or more gateways to the group to use for charge re-attempts
-* From the Gateway Details View, under **Payment Flow** select the box "Re-attempt declined initial charge attempts"
+* Add one or more gateways to the group
+* In the Gateway Details View, under **Payment Flow**, select the box "Re-attempt declined initial charge attempts"
 * Specify the Gateway Group you created
 * Click **Save Changes**
 
-When this setting is enabled, declined bankcard transactions will re-attempt _one time only_ if the initial transaction attempt's decline reason code is one of the following:
+When this setting is enabled, declined bankcard transactions are re-attempted _one time only_, if the initial decline reason code is one of the following:
 
 * 2000 - Do Not Honor
 * 2003 - Processor Declined
@@ -27,15 +27,15 @@ Transactions that go through [3DS](/docs/features/payments/3ds2-payments) are no
 
 ## Manual Re-Attempt Flow
 
-Developers wishing to customize their decline re-attempt logic should use the following logic in their application.
+To customize decline re-attempts, developers should use the following logic in their application.
 
 <Callout type="info">
 
-Note: Re-attempting payment failures is not recommended for **Hard Decline** reasons are returned in an initial response.  Only **Soft Declines** are likely to approve upon re-attempt.  Your application should parse the [Transaction Response Code](/docs/features/payments/transaction-response-codes) to decide whether a charge should be re-attempted.
+Re-attempting is not recommended when the initial response returns a **Hard Decline** reason. Only **Soft Declines** are likely to approve on re-attempt. Your application should parse the [Transaction Response Code](/docs/features/payments/transaction-response-codes) to decide whether a charge should be re-attempted.
 
 </Callout>
 
-1. Upon a failed payment transaction,  a **`card_token`** is returned in the API response:
+1. A failed payment transaction returns a **`card_token`** in the API response:
 
 ```
 {
@@ -47,7 +47,7 @@ Note: Re-attempting payment failures is not recommended for **Hard Decline** rea
 }
 ```
 
-2. To create a secondary payment attempt (the "cascade" attempt after an initial failure), the transaction request must use **`payment_method: "card_token"`** and pass the **`card_token`** from the initial response.
+2. For the secondary ("cascade") attempt, the transaction request must use **`payment_method: "card_token"`** and pass the **`card_token`** from the initial response.
 
 ```
 "payment_method": "card_token",
@@ -57,7 +57,7 @@ Note: Re-attempting payment failures is not recommended for **Hard Decline** rea
 }
 ```
 
-On this secondary attempt using the card token, specify under **`payment_details`** an alternate **`payment_gateway`** to re-attempt the failed charge on the designated secondary gateway.
+Under **`payment_details`**, set **`payment_gateway`** to the secondary gateway.
 
 <Cards>
   <Card title="Payments Guide" description="Set up and manage Gateways, Payment Apps, and more" href="/docs/features/payments" />

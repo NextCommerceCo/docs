@@ -2,11 +2,9 @@
 title: "Transaction Response Codes"
 description: "Reference for all payment transaction response codes"
 ---
-Payment Transaction requests have many potential outcomes, with each gateway and processor having unique response codes.  Next Commerce codes and categorizes these into common response buckets, according to the following codes.
+Each gateway and processor has its own response codes. Next Commerce groups them into the common codes below.
 
 ## Successful Transactions
-
-Successful transactions are coded as 1000.
 
 | Code | Detail   |
 | ---- | -------- |
@@ -14,7 +12,7 @@ Successful transactions are coded as 1000.
 
 ## Soft Declines
 
-Soft declines are coded in the 2000 range and are the result of an issuer-level transaction failure. Soft declined transactions may potentially be successful if retried in the future.
+Soft declines are coded in the 2000 range and are the result of an issuer-level transaction failure. They may succeed if retried in the future.
 
 | Code | Detail                 | Decline Type |
 | ---- | ---------------------- | ------------ |
@@ -27,9 +25,9 @@ Soft declines are coded in the 2000 range and are the result of an issuer-level 
 
 ## Hard Declines
 
-Hard declines are coded in the 3000 and 4000 ranges and are the result of an error, or an issuer rejection of a transaction that cannot be resolved without modifying the payment request. Hard declined transactions are not recommended to reattempt.
+Hard declines are coded in the 3000 and 4000 ranges and are the result of an error, or an issuer rejection of a transaction that cannot be resolved without modifying the payment request. Reattempting them is not recommended.
 
-For codes relating to invalid inputs by the customer, such as an invalid address, CVV, or card expiry date, the customer should correct the payment details before reattempting purchase.
+For codes relating to invalid customer input, such as address, CVV, or card expiry date, the customer should correct the payment details before trying again.
 
 | Code | Detail                                        | Decline Type |
 | ---- | --------------------------------------------- | ------------ |
@@ -58,7 +56,7 @@ For codes relating to invalid inputs by the customer, such as an invalid address
 
 ## Errors
 
-Errors are coded in the 5000 range and indicate there is a problem with the payment method or with the payment provider.
+Errors are coded in the 5000 range and indicate a problem with the payment method or with the payment provider.
 
 | Code | Detail                           | Decline Type |
 | ---- | -------------------------------- | ------------ |

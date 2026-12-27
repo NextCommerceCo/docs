@@ -2,7 +2,7 @@
 title: "Managing Subscriptions"
 description: "Manage individual subscriptions in your store"
 ---
-From the **Subscriptions** menu you can view and access all subscriptions, and perform certain management [Actions](/docs/manage/subscriptions-guide#subscriptions-list-actions) on one, or multiple subscriptions in bulk.
+From the **Subscriptions** menu you can view all subscriptions and perform certain [Actions](/docs/manage/subscriptions-guide#subscriptions-list-actions) on one or more in bulk.
 
 ## Change payment gateways in bulk
 
@@ -10,24 +10,20 @@ To move several subscriptions to another payment gateway, open **Subscriptions**
 
 Before making the change, confirm that the destination gateway supports every selected subscription's currency. A subscription cannot move to a gateway that does not process its billing currency.
 
-The list action applies to the subscriptions selected on the current page.
-
 <Callout type="info" title="Use an AI agent for larger migrations">
 
-For a migration that spans multiple pages, ask an AI agent with the NEXT skills package to run the [Bulk Subscription Updates skill](https://github.com/NextCommerceCo/skills/tree/a9221c9df56473b5b05fd0f98db37b867cee2767/next-bulk-subscription). This workflow runs outside the Dashboard and updates subscriptions through the Admin API. Have the agent run a dry run first, then review the proposed changes before approving updates to live subscriptions.
+For a migration that spans multiple pages, ask an AI agent with the NEXT skills package to run the [Bulk Subscription Updates skill](https://github.com/NextCommerceCo/skills/tree/a9221c9df56473b5b05fd0f98db37b867cee2767/next-bulk-subscription). It updates subscriptions through the Admin API, outside the Dashboard. Have the agent run a dry run first, then review the proposed changes before approving updates to live subscriptions.
 
 </Callout>
 
 ## Subscription Details View
 
-Click **View** to see the Subscription Details view, which displays an overview of the Subscription, the items contained in it, the orders history, any events that have taken place during its lifecycle on the Timeline, with available actions to manage it.
-
-From the subscription detail view, there are several actions available to manage the subscription:
+Click **View** to see the subscription's overview, items, order history, and Timeline of events. These actions are available:
 
 * **Change Next Renewal Date** \
-  Manually specify the next renewal date to expedite or delay the next recurring order.
+  Set the next renewal date to expedite or delay the next recurring order.
 * **Change Schedule** \
-  Change the billing frequency to better match the customer’s needs for recurring intervals.
+  Change the billing frequency.
 * **Process Renewal Now**\
   Process the next recurring order immediately.
 * **Change Payment Gateway**\
@@ -41,11 +37,9 @@ From the subscription detail view, there are several actions available to manage
 
 ### Modify Subscriptions
 
-The **Items** table shows the Products, Price, and Quantity included in the subscription
+The **Items** table shows the Products, Price, and Quantity included in the subscription.
 
-* Choose **Add Products** to add additional products to the subscription.
+* Choose **Add Products** to add products to the subscription.
 * Choose **Actions > Update** to modify the existing product's quantity or price.
 
-All subscription renewal orders can be viewed on the **Timeline**, offering easy access to view and manage each order.
-
-Every update to a subscription is logged, with the **Timeline** providing a full log of details for a subscription’s history, changes, and orders. View and track all user initiated changes to a subscription, whether initiated by the customer or a Dashboard user.
+The **Timeline** shows all renewal orders, where you can view and manage each one, and logs every update to the subscription, whether made by the customer or a Dashboard user.
