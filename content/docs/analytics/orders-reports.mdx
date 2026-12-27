@@ -29,7 +29,7 @@ Hover over the **Upsell Revenue, Shipping Revenue, Returns,** and **Net Revenue*
 
 <Callout type="info">
 
-The **Customers** column is the unique count of customers with orders, since one customer can have multiple orders. Use it if you pay commissions for acquiring new unique customers (CPA).
+The **Customers** column counts unique customers with orders. One customer can have multiple orders, so it can be lower than the number of orders. Use it if you pay commissions for acquiring new unique customers (CPA).
 
 </Callout>
 
@@ -55,7 +55,7 @@ View a breakdown of orders by Product.
 
 Products with multiple Variants are grouped under the parent product.
 
-**Avg Value** is the average revenue _per item_ within an order. Avg Order Value on other Orders reports is the average total order value.
+**Avg Value** is the average revenue _per item_ within an order, unlike **Avg Order Value** on other Orders reports, which is the average for the whole order.
 
 ## Orders by SKU
 
@@ -63,7 +63,7 @@ View a breakdown of orders by SKU.
 
 A SKU is the code for the physical item at your [fulfillment location](/docs/start-here/get-started/fulfillment-settings#fulfillment-locations).
 
-**Avg Value** is the average revenue _per item_ within an order. Avg Order Value on other Orders reports is the average total order value.
+**Avg Value** is the average revenue _per item_ within an order, unlike **Avg Order Value** on other Orders reports, which is the average for the whole order.
 
 ## Orders by Tag
 
@@ -75,16 +75,16 @@ Orders with multiple Tags are counted in the totals for each of those Tags.
 
 ## Orders by Funnel
 
-View a breakdown of Orders by Funnel, based on the **`funnel`** ID passed via order [source attribution](/docs/features/offers/marketing-attribution) for orders created on the storefront, via the [Campaigns App](/docs/apps/campaigns-app), or on the Admin API. Click a value in the Orders column to list the individual orders attributed to each funnel.
+View a breakdown of Orders by Funnel, based on the **`funnel`** ID passed via order [source attribution](/docs/features/offers/marketing-attribution) for orders created on the storefront, via the [Campaigns App](/docs/apps/campaigns-app), or on the Admin API. Click a value in the Orders column to list the individual orders attributed to that funnel.
 
 ## Orders by Offer
 
-View a breakdown of Orders by Offer, based on the **`offers`** or **`vouchers`** parameter passed for orders created via the storefront or on the Admin API. [Offers](/docs/features/offers#understanding-offers) are custom discount, incentive, or coupon logic applied to a cart or an order. Click a value in the Orders column to list the individual orders attributed to each Offer.
+View a breakdown of Orders by Offer, based on the **`offers`** or **`vouchers`** parameter passed for orders created via the storefront or on the Admin API. [Offers](/docs/features/offers#understanding-offers) are custom discount, incentive, or coupon logic applied to a cart or an order. Click a value in the Orders column to list the individual orders attributed to that Offer.
 
 ## Orders by Coupon
 
-View a breakdown of Orders by Coupon, based on the coupon code, also referred to as the **`vouchers`** parameter, passed for orders created via the storefront or on the Admin API. [Coupons](/docs/features/offers/coupons) are codes your customers apply to trigger discounts or conditional promotional incentives. Click a value in the Orders column to list the individual orders attributed to each Coupon code.
+View a breakdown of Orders by Coupon, based on the coupon code, also referred to as the **`vouchers`** parameter, passed for orders created via the storefront or on the Admin API. [Coupons](/docs/features/offers/coupons) are codes your customers apply to trigger discounts or conditional promotional incentives. Click a value in the Orders column to list the individual orders attributed to that Coupon code.
 
 ## Orders by Country
 
-View a breakdown of Orders by Country, based on the shipping address of the customer on the order. Click a value in the Orders column to list the individual orders attributed to each Offer.
+View a breakdown of Orders by Country, based on the shipping address of the customer on the order. Click a value in the Orders column to list the individual orders attributed to that country.
