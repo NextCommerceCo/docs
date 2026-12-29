@@ -4,7 +4,7 @@ description: "Choose what a campaign sells and set its prices, quantity tiers, a
 ---
 Campaigns App **Offers** are where you set up what a campaign sells and what customers pay. An offer picks the store products it applies to, the condition the order must meet, and the discount it gives.
 
-When you save an offer, each selected product variant becomes a campaign product (a **package** in the Campaigns API) priced at its store price. The next offer that selects the same variant reuses it, so a Buy 1, Buy 2, and Buy 3 offer all sell the same product at different discounts.
+When you save an offer, each selected product variant that isn't in the campaign yet becomes a campaign product (a **package** in the Campaigns API) at its current store price. Later changes to the store price don't change the campaign price. The next offer that selects the same variant reuses it, so a Buy 1, Buy 2, and Buy 3 offer all sell the same product at different discounts.
 
 <Callout type="info" title="Configure campaign pricing here">
 
